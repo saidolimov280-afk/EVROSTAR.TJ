@@ -48,9 +48,12 @@ textarea{min-height:140px;resize:vertical}.btn{border:0;background:#1677df;color
 <option value="camera">Камеры</option>
 <option value="internet">Роутеры / Интернет</option>
 <option value="stabilizer">Стабилизаторы</option>
+<option value="floodlights">Солнечные прожекторы</option>
+<option value="chargers">Зарядные устройства</option>
 <option value="tv">TV / Электроника</option>
 <option value="other">Другое</option>
 </select>
+<div class="small">Гибридный инвертор: выберите «Солнечные системы» и напишите «гибрид» в названии — он попадёт в группу «Гибридные инверторы».</div>
 <label for="availability">Наличие / Мавҷудият</label><select id="availability"><option value="unknown">Уточнить наличие / Мавҷудиятро пурсед</option><option value="in_stock">В наличии / Дар анбор ҳаст</option><option value="out_of_stock">Нет в наличии / Тамом шуд</option><option value="on_order">Под заказ / Бо фармоиш</option></select><div class="small">Статус будет виден покупателю в каталоге.</div><label>Характеристики (тоҷикӣ)</label><textarea id="desc" placeholder="Мощность, напряжение, особенности..."></textarea><label for="descRu">Характеристики на русском (необязательно)</label><textarea id="descRu" placeholder="Показывается, когда покупатель выбрал русский язык"></textarea>
 
 <label>Фото товара с телефона</label>
@@ -434,7 +437,7 @@ const IMPORT_HEADERS={
  image:/^(image|photo|фото|расм|ссылка на фото|линки расм)$/
 };
 const IMPORT_DEFAULT_ORDER=["name","price","category","availability","desc"];
-const IMPORT_LABEL={solar:"Солнечные системы",battery:"Аккумуляторы",camera:"Камеры",internet:"Роутеры / Интернет",stabilizer:"Стабилизаторы",tv:"TV / Электроника",other:"Другое"};
+const IMPORT_LABEL={solar:"Солнечные системы",battery:"Аккумуляторы",camera:"Камеры",internet:"Роутеры / Интернет",stabilizer:"Стабилизаторы",floodlights:"Солнечные прожекторы",chargers:"Зарядные устройства",tv:"TV / Электроника",other:"Другое"};
 let importRows=[]; let productsReady=false;
 const normHead=s=>String(s??"").toLowerCase().replace(/[*:()]/g," ").replace(/\s+/g," ").trim();
 const normName=s=>String(s??"").toLowerCase().replace(/\s+/g," ").trim();
@@ -443,10 +446,12 @@ function importCategory(v){
  if(IMPORT_LABEL[s])return s;
  if(/стабил|stabil/.test(s))return"stabilizer";
  if(/^(tv|тв)(\s|\/|$)|телевиз|электрон/.test(s))return"tv";
+ if(/прожектор|floodlight/.test(s))return"floodlights";
+ if(/заряд|пуркунанда|charger/.test(s)&&!/инверт|invert|\bups\b|ибп|контроллер|controller|mppt|pwm|повербанк/.test(s))return"chargers";
  if(/аккум|акб|батар|battery|lifepo|литий|повербанк/.test(s))return"battery";
  if(/камер|camera|видеонаб|cctv/.test(s))return"camera";
  if(/роутер|router|интернет|internet|wi-?fi|модем/.test(s))return"internet";
- if(/офтоб|солн|панел|инверт|solar|panel|invert|контроллер|прожектор/.test(s))return"solar";
+ if(/офтоб|солн|панел|инверт|solar|panel|invert|контроллер/.test(s))return"solar";
  return"other";
 }
 function importAvailability(v){
