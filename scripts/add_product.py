@@ -14,7 +14,7 @@ import sys
 from remove_duplicates import DOCS, all_products, session, text
 
 FIELDS = ('name', 'nameRu', 'price', 'oldPrice', 'category', 'availability', 'image', 'desc', 'descRu')
-CATEGORIES = {'panels', 'inverters', 'battery', 'camera', 'internet', 'stabilizer', 'solar', 'tv', 'other'}
+CATEGORIES = {'panels', 'inverters', 'battery', 'camera', 'internet', 'stabilizer', 'floodlights', 'chargers', 'solar', 'tv', 'other'}
 AVAILABILITY = {'in_stock', 'out_of_stock', 'on_order', 'unknown'}
 
 

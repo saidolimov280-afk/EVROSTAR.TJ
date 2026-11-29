@@ -187,7 +187,7 @@ async def test_returning_customer(browser):
     check(await page.locator('#evroGate:visible').count() == 0, 'registered customer is not asked again')
     check('EVRO-ABCDEF' in await page.inner_text('#evroCodeChip'), 'saved code shown to returning customer')
     check((await page.inner_text('#g3Code')) == 'EVRO-ABCDEF' and await page.locator('#g3Guest').is_hidden(), 'home card shows purchase code')
-    check(await page.locator('.g3Cat.promo-open').count() == 9, 'home shows 9 category buttons')
+    check(await page.locator('.g3Cat.promo-open').count() == 12, 'home shows 12 category buttons')
     # Checkout: the WhatsApp order text carries the purchase code and the verified phone.
     wa = []
     page.on('request', lambda r: wa.append(r.url) if 'wa.me' in r.url else None)
@@ -600,7 +600,7 @@ async def test_market_home(browser):
           and await ad.locator('.evroAdProd').count() == 3, 'advert: three EVROSTAR products, catalogue and WhatsApp buttons')
     check(await page.locator('#home .homeLatest, #newProducts').count() == 0, 'no «new products» list on the home screen')
     check(await page.locator('#homeSavedSystem').count() == 0, 'no saved calculation on the home screen')
-    check(await page.locator('.g3Cat .g3Ico').count() == 10, 'every category has its own icon')
+    check(await page.locator('.g3Cat .g3Ico').count() == 13, 'every category has its own icon')
     labels = await page.evaluate("""() => [...document.querySelectorAll('.bottomNav a > span:not(.navBadge)')]
         .map(s => { const r = s.getBoundingClientRect(); return r.width > 20 && r.height > 8 })""")
     check(len(labels) == 5 and all(labels), 'menu shows the names of all five buttons')
@@ -620,6 +620,69 @@ async def test_market_home(browser):
           'app icon for phones (maskable) and light colours in the manifest')
     check(not errors, 'no page errors on the new home screen: ' + '; '.join(errors))
 
+async def test_product_groups(browser):
+    # Hybrid inverters, solar floodlights and chargers have their own groups (found by name), «Other» keeps the rest.
+    fake = ('{data:{products:['
+            '{id:"h1",name:"Инвертори гибридии EVROSTAR 6.2KW 48V",price:4000,availability:"in_stock",category:"solar"},'
+            '{id:"i1",name:"Инвертор ва пуркунандаи Energycity EN-1000C UPS",price:900,availability:"in_stock",category:"solar"},'
+            '{id:"i2",name:"Инвертори Himastar 1000W",price:700,availability:"in_stock",category:"solar"},'
+            '{id:"f1",name:"Прожектори офтобӣ — 4 модули COB",price:250,availability:"in_stock",category:"other"},'
+            '{id:"c1",name:"Пуркунандаи аккумулятор 12/24V — 10A",price:150,availability:"in_stock",category:"other"},'
+            '{id:"c2",name:"Пуркунандаи интеллектуалии аккумулятор FON-1206D",price:200,availability:"in_stock",category:"solar"},'
+            '{id:"o1",name:"Инвертори автомобилии LONY LY-220",price:300,availability:"in_stock",category:"other"},'
+            '{id:"o2",name:"Повербанк LiFePO₄ 500W",price:2500,availability:"in_stock",category:"other"}]}}')
+    page, errors = await new_page(browser, None, fake)
+    await page.goto(BASE + '/index.html')
+    await skip_intro(page)
+    await page.wait_for_timeout(400)
+    shown = lambda c: page.locator(f'.g3Cat[data-category="{c}"]:not(.catEmpty)').count()
+    check(await shown('hybrid') == 1 and await shown('floodlights') == 1 and await shown('chargers') == 1 and await shown('tv') == 0,
+          'home shows tiles for hybrid inverters, floodlights and chargers; empty TV stays hidden')
+    await page.evaluate("location.hash='#catalog'")
+    await page.wait_for_timeout(300)
+    async def names(c):
+        await page.click(f'.categoryChip[data-category="{c}"]')
+        await page.wait_for_timeout(150)
+        return sorted(await page.evaluate("() => [...document.querySelectorAll('#products .productCard button.details.productName')].map(b => b.innerText.trim())"))
+    check(await names('hybrid') == ['Инвертори гибридии EVROSTAR 6.2KW 48V'], 'hybrid inverters have their own group')
+    check(await names('inverters') == ['Инвертор ва пуркунандаи Energycity EN-1000C UPS', 'Инвертори Himastar 1000W'],
+          'inverters group keeps ordinary and UPS inverters, without hybrids')
+    check(await names('floodlights') == ['Прожектори офтобӣ — 4 модули COB'], 'solar floodlights moved out of «Other»')
+    check(await names('chargers') == ['Пуркунандаи аккумулятор 12/24V — 10A', 'Пуркунандаи интеллектуалии аккумулятор FON-1206D'],
+          'chargers from «Other» and «Solar» are in one group')
+    check(await names('other') == ['Инвертори автомобилии LONY LY-220', 'Повербанк LiFePO₄ 500W'], '«Other» keeps the car inverter and the power bank')
+    kit = await page.evaluate("() => [...document.querySelectorAll('#kit_inverters option')].map(o => o.value).filter(Boolean).sort()")
+    check(kit == ['h1', 'i1', 'i2'], 'kit builder still offers hybrid inverters with the other inverters')
+    await page.evaluate("localStorage.setItem('evrostar_language','ru')")
+    await page.reload()
+    await skip_intro(page)
+    await page.wait_for_timeout(400)
+    check((await page.inner_text('.g3Cat[data-category="hybrid"]')).strip() == 'Гибридные инверторы'
+          and (await page.inner_text('.g3Cat[data-category="chargers"]')).strip() == 'Зарядные устройства', 'group names in Russian')
+    check(not errors, 'no page errors with the new groups: ' + '; '.join(errors[:3]))
+    await page.context.close()
+    # Admin import: category names map to the new groups; a charge controller stays solar.
+    page, errors = await new_page(browser, None, '{data:{products:[]}}')
+    await page.goto(BASE + '/admin.html')
+    await page.fill('#email', 'admin@example.com')
+    await page.fill('#password', 'x')
+    await page.click('#loginBtn')
+    await page.wait_for_selector('#importBox:visible')
+    await page.wait_for_timeout(200)
+    await page.fill('#importText', 'Название\tЦена\tКатегория\n'
+                                   'Прожектор 200W\t300\tСолнечные прожекторы\n'
+                                   'Зарядка 12V\t150\tЗарядные устройства\n'
+                                   'Контроллер MPPT\t400\tКонтроллер заряда\n')
+    await page.click('#importCheck')
+    rows = await page.evaluate("() => [...document.querySelectorAll('#importPreview tr')].map(r => r.innerText)")
+    check(any('Прожектор 200W' in r and 'Солнечные прожекторы' in r for r in rows)
+          and any('Зарядка 12V' in r and 'Зарядные устройства' in r for r in rows)
+          and any('Контроллер MPPT' in r and 'Солнечные системы' in r for r in rows), 'admin import maps floodlights and chargers')
+    check(await page.locator('#category option[value="floodlights"]').count() == 1 and await page.locator('#category option[value="chargers"]').count() == 1,
+          'admin product form offers the new groups')
+    check(not errors, 'no page errors in admin import: ' + '; '.join(errors[:3]))
+    await page.context.close()
+
 async def main():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -629,7 +692,7 @@ async def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        for t in (test_app_registration, test_captcha_required, test_account_page, test_returning_customer, test_privacy_page, test_app_without_registration, test_website_has_no_gate, test_admin, test_empty_categories_and_stock_warning, test_admin_import, test_share_links, test_visit_stats, test_telegram_mini_app, test_iphone, test_market_home, test_admin_duplicates):
+        for t in (test_app_registration, test_captcha_required, test_account_page, test_returning_customer, test_privacy_page, test_app_without_registration, test_website_has_no_gate, test_admin, test_empty_categories_and_stock_warning, test_admin_import, test_share_links, test_visit_stats, test_telegram_mini_app, test_iphone, test_market_home, test_admin_duplicates, test_product_groups):
             try:
                 await t(browser)
             except Exception as e:
