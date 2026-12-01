@@ -683,6 +683,57 @@ async def test_product_groups(browser):
     check(not errors, 'no page errors in admin import: ' + '; '.join(errors[:3]))
     await page.context.close()
 
+async def test_catalog_search(browser):
+    # Search: every word in any order, Tajik or Russian, with or without ҳ/ӣ/ҷ letters, hyphens and word endings.
+    fake = ('{data:{products:['
+            '{id:"p1",name:"Панели офтобии LONGi 615W",nameRu:"Солнечная панель LONGi 615W",price:1150,availability:"in_stock",category:"panels"},'
+            '{id:"p2",name:"Стабилизатори EUROSKY SVT45-20KVA",nameRu:"Стабилизатор EUROSKY SVT45-20KVA",price:3000,availability:"in_stock",category:"stabilizer",desc:"Барои хона",descRu:"Для дома"},'
+            '{id:"p3",name:"Стабилизатори РЕСАНТ DVR45-15KVA",nameRu:"Стабилизатор РЕСАНТ DVR45-15KVA",price:2500,availability:"in_stock",category:"stabilizer",desc:"Баромад 220 В",descRu:"Выход 220 В"},'
+            '{id:"p4",name:"Роутери 4G LTE LB-LINK BL-CPE450H",nameRu:"4G LTE роутер LB-LINK BL-CPE450H",price:350,availability:"in_stock",category:"internet"},'
+            '{id:"p5",name:"Инвертори гибридии EVROSTAR 6.2KW 48V",nameRu:"Гибридный инвертор EVROSTAR 6.2KW 48V",price:4000,availability:"in_stock",category:"solar"},'
+            '{id:"p6",name:"Роутери сайёри Wi-Fi MF688",nameRu:"Карманный Wi-Fi роутер MF688",price:150,availability:"in_stock",category:"internet"},'
+            '{id:"p7",name:"Прожектори офтобӣ — 4 модули COB",nameRu:"Солнечный прожектор — 4 модуля COB",price:250,availability:"in_stock",category:"other"},'
+            '{id:"p8",name:"Камераи офтобии 4G",nameRu:"Солнечная камера 4G",price:550,availability:"in_stock",category:"camera"}]}}')
+    page, errors = await new_page(browser, None, fake)
+    await page.goto(BASE + '/index.html')
+    await skip_intro(page)
+    await page.evaluate("location.hash='#catalog'")
+    await page.wait_for_timeout(400)
+    async def found(q):
+        await page.fill('#search', q)
+        await page.wait_for_timeout(80)
+        return await page.evaluate("() => [...document.querySelectorAll('#products .productCard button.details.productName')].map(b => b.dataset.id)")
+    check(len(await found('')) == 8, 'empty search shows every product')
+    check(await found('панель') == ['p1'], 'Russian «панель» finds the Tajik «Панели офтобии»')
+    check(await found('солнечная панель') == ['p1'], 'two words must both match: «солнечная панель» skips the solar camera and floodlight')
+    check(await found('панели офтобӣ') == ['p1'] and await found('панели офтоби') == ['p1'], 'Tajik search works with and without ӣ')
+    check(await found('ПАНЕЛҲО') == ['p1'], 'capital letters and the ҳ letter are ignored («ПАНЕЛҲО»)')
+    r = await found('стабилизатор 20')
+    check(r[:1] == ['p2'], 'the 20 kVA stabilizer comes first for «стабилизатор 20»: ' + ','.join(r))
+    check(await found('lb link') == ['p4'] and await found('LB-LINK') == ['p4'], 'brand found with a space or a hyphen')
+    check(await found('гибридный инвертор') == ['p5'] and await found('инвертори гибридӣ') == ['p5'], 'hybrid inverter in Russian and Tajik')
+    check(await found('wifi') == ['p6'] and await found('вай фай') == ['p6'] and await found('Wi Fi') == ['p6'], 'Wi-Fi in any spelling')
+    check(await found('прожектор солнечный') == ['p7'], 'words in any order and the group name count')
+    check(sorted(await found('4g')) == ['p4', 'p8'], 'model words like 4G are found')
+    await page.click('.categoryChip[data-category="internet"]')
+    check(await found('4g') == ['p4'], 'search stays inside the chosen group')
+    await page.click('.categoryChip[data-category="all"]')
+    check(await found('нестнест') == [] and await page.locator('#products .catalogEmpty').count() == 1, 'no results shows the «not found» message')
+    await page.fill('#search', '')
+    await page.wait_for_timeout(80)
+    # Compare box only after a product is picked; product window has a top bar and no app-download button.
+    check(await page.locator('#catalog .compareTools').is_hidden(), 'compare box is hidden until a product is chosen')
+    await page.click('#products .compareToggle[data-id="p1"]')
+    await page.wait_for_timeout(100)
+    check(await page.locator('#catalog .compareTools').is_visible(), 'compare box appears after choosing a product')
+    await page.click('#products button.details.productName[data-id="p2"]')
+    await page.wait_for_selector('#detail[open]')
+    check(await page.locator('#detail .detailTop #closeDetail').is_visible(), 'product window has the close button on its top bar')
+    check(await page.locator('#detail .apkDownload').count() == 0, 'no app-download button in the product window')
+    await page.click('#closeDetail')
+    check(not errors, 'no page errors in catalog search: ' + '; '.join(errors[:3]))
+    await page.context.close()
+
 async def main():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -692,7 +743,7 @@ async def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        for t in (test_app_registration, test_captcha_required, test_account_page, test_returning_customer, test_privacy_page, test_app_without_registration, test_website_has_no_gate, test_admin, test_empty_categories_and_stock_warning, test_admin_import, test_share_links, test_visit_stats, test_telegram_mini_app, test_iphone, test_market_home, test_admin_duplicates, test_product_groups):
+        for t in (test_app_registration, test_captcha_required, test_account_page, test_returning_customer, test_privacy_page, test_app_without_registration, test_website_has_no_gate, test_admin, test_empty_categories_and_stock_warning, test_admin_import, test_share_links, test_visit_stats, test_telegram_mini_app, test_iphone, test_market_home, test_admin_duplicates, test_product_groups, test_catalog_search):
             try:
                 await t(browser)
             except Exception as e:

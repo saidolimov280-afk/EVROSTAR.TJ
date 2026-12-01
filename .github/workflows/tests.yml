@@ -25,6 +25,8 @@ jobs:
         run: |
           pip install pillow
           python tests/share/test_build_share.py
+      - name: Run add-product script tests
+        run: python tests/scripts/test_add_product.py
   rules:
     name: Firestore security rules
     runs-on: ubuntu-latest
