@@ -730,6 +730,14 @@ async def test_catalog_search(browser):
     await page.wait_for_selector('#detail[open]')
     check(await page.locator('#detail .detailTop #closeDetail').is_visible(), 'product window has the close button on its top bar')
     check(await page.locator('#detail .apkDownload').count() == 0, 'no app-download button in the product window')
+    await page.click('#detailAdd')
+    await page.evaluate("document.querySelector('#detail').scrollTop = 10000")
+    await page.wait_for_timeout(100)
+    look = await page.evaluate('''() => [getComputedStyle(document.querySelector('#detail')).paddingBottom,
+        getComputedStyle(document.querySelector('#detail .detailActions')).boxShadow]''')
+    check(look == ['0px', 'none'] and await page.locator('#detailFeedback').is_visible()
+          and 'Ба сабад' in await page.inner_text('#detailFeedback'),
+          'cart bar sticks to the bottom edge and hides nothing below it («added» message visible): ' + str(look))
     await page.click('#closeDetail')
     check(not errors, 'no page errors in catalog search: ' + '; '.join(errors[:3]))
     await page.context.close()
