@@ -611,7 +611,10 @@ html body .evroAd a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* Product window: the close button and the cart buttons sit on solid bars, so text never shows above or below them */
 html body #detail .detailTop{position:sticky;top:0;z-index:6;display:flex;justify-content:flex-end;padding:0 0 10px;margin:0 0 6px;background:var(--g-card,#fff);box-shadow:0 -24px 0 24px var(--g-card,#fff)}
 html body #detail .detailTop #closeDetail{position:static;box-shadow:none;margin:0}
-html body #detail .detailActions{box-shadow:0 24px 0 24px var(--g-card,#fff)}
+/* The cart buttons stick to the very bottom edge (no bottom padding under them), so text never shows below them;
+   the space after the last block comes from the content itself. No shadow: it covered the «added» message and the ask button. */
+html body #detail{padding-bottom:0!important}
+html body #detail #detailBody{padding-bottom:18px}
 /* Catalogue: comparison box only after a product is chosen; smaller filter buttons, the count moves to the right */
 html body .compareTools[hidden]{display:none!important}
 html body #catalog .catalogMeta{flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-bottom:12px}
