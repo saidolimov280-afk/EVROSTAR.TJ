@@ -1,5 +1,6 @@
 name: Add product from catalog/new
 # Manual only. Adds (or updates, if the name exists) the product described in a JSON file in catalog/new/.
+# With "id" in the file it updates (or renames) exactly that product and never adds a new one.
 on:
   workflow_dispatch:
     inputs:
