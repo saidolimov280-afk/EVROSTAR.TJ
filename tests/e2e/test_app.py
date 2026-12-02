@@ -742,6 +742,16 @@ async def test_catalog_search(browser):
     check(not errors, 'no page errors in catalog search: ' + '; '.join(errors[:3]))
     await page.context.close()
 
+async def test_qr_link(browser):
+    # Printed QR codes open /qr/, which must send people to the app download page.
+    page, errors = await new_page(browser)
+    await page.goto(BASE + '/qr/')
+    await page.wait_for_url('**/download.html?src=qr', timeout=5000)
+    check('download.html' in page.url and await page.locator('a[href*="EVROSTAR.apk"]').count() >= 1,
+          'QR link /qr/ opens the download page: ' + page.url)
+    check(not errors, 'no page errors on the QR link: ' + '; '.join(errors[:3]))
+    await page.context.close()
+
 async def main():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -751,7 +761,7 @@ async def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        for t in (test_app_registration, test_captcha_required, test_account_page, test_returning_customer, test_privacy_page, test_app_without_registration, test_website_has_no_gate, test_admin, test_empty_categories_and_stock_warning, test_admin_import, test_share_links, test_visit_stats, test_telegram_mini_app, test_iphone, test_market_home, test_admin_duplicates, test_product_groups, test_catalog_search):
+        for t in (test_app_registration, test_captcha_required, test_account_page, test_returning_customer, test_privacy_page, test_app_without_registration, test_website_has_no_gate, test_admin, test_empty_categories_and_stock_warning, test_admin_import, test_share_links, test_visit_stats, test_telegram_mini_app, test_iphone, test_market_home, test_admin_duplicates, test_product_groups, test_catalog_search, test_qr_link):
             try:
                 await t(browser)
             except Exception as e:
