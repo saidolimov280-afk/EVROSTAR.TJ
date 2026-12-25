@@ -73,3 +73,10 @@ A public 14.05 implementation page has been located at https://github.com/zecoxa
 A newly posted community claim links to https://mansoor0x.github.io/exlpo/ and its source repository https://github.com/mansoor0x/exlpo. Static review found that the repository's complete tree lacks the required `f.ttf` file requested by `index.html`; the page auto-starts its exploit routine, hides its controls, and sends logs to a same-origin `/result` endpoint. No recognized license or redistribution permission was found. The source was not executed.
 
 This candidate is **not approved for EVROSTAR use** and must not be opened on the user's PS4. It does not change the matrix: PS4 Slim 14.05 remains research-only until a complete, permission-cleared chain is independently reproduced on hardware.
+
+
+## 14.05 status reconciliation — 2026-12-25
+
+**EVROSTAR status: NOT VERIFIED / RESEARCH ONLY.** The detailed ConsoleMods Exploit Chart explicitly reports no public userland and no public kernel exploit for 14.05, despite a separate Getting Started page's less-specific statement about an unstable WebKit implementation. A GoldHEN v2.4b19.2 report lists 14.05 payload support but repeats the developer's warning that no public jailbreak is available. A Reddit claim links a host whose reviewed source has unresolved missing-asset, automatic-execution, logging, and licensing issues. The private iHaiDeeZ disclosure package is root-only and excludes HEN loading.
+
+Do not mark 14.05 as supported based on API availability or GoldHEN payload compatibility alone. Support requires a complete, licensed, reproducible userland + kernel + loader chain and physical-console verification.
