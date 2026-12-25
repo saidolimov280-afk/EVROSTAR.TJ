@@ -72,3 +72,8 @@ Earlier observations: JavaScript and Canvas 2D work; WebAssembly and WebGL unava
 **Do not label EVROSTAR HEN as working yet.** We can build and verify the branded front end, component manifest, integrity checks, and error handling now. A genuine HEN launch remains blocked until a complete, permission-cleared WebKit + kernel + HEN-loader path is available and independently verified on the target console.
 
 Never tell the user to open the unreviewed mansoor0x host or to run private disclosure code.
+
+
+## EVROSTAR kernel adapter scaffold — 2026-12-25
+
+Added `kernel/kernel-stage.js` as a fail-closed interface boundary and `kernel/kernel-stage.test.js` to verify target mismatch, rejection of unreviewed providers, and the absence of any privileged/activated success state. This adapter contains no exploit primitive and performs no kernel operation. The CI workflow now runs these tests. A genuine kernel implementation remains blocked on a public, permission-cleared, independently reviewed 14.05 source and reproducible hardware evidence.
