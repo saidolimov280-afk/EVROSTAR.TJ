@@ -70,3 +70,26 @@ Next work:
 - PS4 Dev Wiki, WebKit bugs: https://www.psdevwiki.com/ps4/WebKit_Bugs
 - 1405KEX disclosure README (reviewed for scope only; do not redistribute): https://github.com/iHaiDeeZ/1405KEX
 - GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
+
+
+## Update: public-source review (2026-12-25)
+
+A fresh review of the PS4 Developer Wiki identifies two distinct 14.05 leads:
+
+- **WebKit userland:** the wiki lists a ShiroKlein implementation for the FontCascadeFonts use-after-free, reported working on PS4 14.05. A separate shortened reimplementation by zecoxao is also listed. This is browser-process/userland research, not by itself a kernel exploit or HEN loader.
+- **Kernel:** the wiki lists a PF_ROUTE information-leak implementation and says it was confirmed on PS4 14.05. The linked implementation resolves to the iHaiDeeZ/1405KEX disclosure repository. Its README labels the package private responsible-disclosure material and says not to publish or redistribute before coordination. EVROSTAR will not copy, mirror, embed, or redistribute it.
+
+The PS4 Developer Wiki also lists a distinct WebKit + MSG_PEEK kernel chain for 14.04, but its kernel bug is marked patched on 14.05. Therefore it must not be treated as the 14.05 kernel path.
+
+**Engineering conclusion:** the public 14.05 WebKit lead is not enough to make an HEN. The potentially relevant PF_ROUTE implementation is not cleared for redistribution. No EVROSTAR 14.05 full chain + GoldHEN loader is currently approved or validated.
+
+Sources:
+- PS4 Dev Wiki, WebKit and Kernel sections: https://www.psdevwiki.com/ps4/Vulnerabilities
+- Public WebKit reimplementation listed by the wiki: https://github.com/zecoxao/zecoxao.github.io
+- PF_ROUTE disclosure package (reviewed for scope only; do not redistribute): https://github.com/iHaiDeeZ/1405KEX
+- GoldHEN releases and 14.05 hotfix warning: https://github.com/GoldHEN/GoldHEN/releases
+- ConsoleMods exploit chart: https://consolemods.org/wiki/PS4:Exploit_Chart
+
+## Cross-model compatibility policy
+
+Fat, Slim, and Pro are all project targets. Do not claim all-model support based only on one Slim test. For each firmware path, test at least one physical console where possible and record the exact CUH hardware revision, firmware, browser result, kernel result, payload result, and repeatability. A firmware entry in the selector is informational only and is not a supported-release claim.
