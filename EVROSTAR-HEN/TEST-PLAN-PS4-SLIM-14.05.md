@@ -134,3 +134,9 @@ Interpretation:
 - The project can continue using the confirmed PS4 Slim / 14.05 test target; exact CUH identification is optional metadata, not a blocker for documentation and browser-level checks.
 
 No exploit, kernel payload, or HEN activation was attempted during this identification step.
+
+## Additional browser API checks added (2026-12-25)
+
+The diagnostic page now reports BigInt, FontFace, document.fonts, Web Worker, DataView BigInt methods, and sendBeacon availability. These are read-only capability checks. They do not execute an exploit and do not send the report anywhere.
+
+**Pending on-console retest:** the user should rerun the browser diagnostic and report the values for these six rows. Do not open the newly reported third-party 14.05 exploit host for this test.
