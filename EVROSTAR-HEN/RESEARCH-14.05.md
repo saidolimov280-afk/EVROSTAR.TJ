@@ -112,3 +112,27 @@ References reviewed:
 - GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
 - 1405KEX private disclosure README: https://github.com/iHaiDeeZ/1405KEX
 - ConsoleMods exploit chart: https://consolemods.org/wiki/PS4:Exploit_Chart
+
+
+## Update: additional public 14.05 implementation lead (2026-12-25)
+
+A further source review found a public 14.05 WebKit implementation page in the zecoxao.github.io repository:
+- https://github.com/zecoxao/zecoxao.github.io/blob/main/exlpo/index.html
+
+The PS4 Developer Wiki separately lists:
+- A CSSSegmentedFontFace::fontRanges() WebKit userland implementation reported working on PS4 14.05, with a shortened reimplementation by zecoxao.
+- A FontCascadeFonts WebKit userland implementation reported working on PS4 14.05.
+- A PF_ROUTE kernel implementation reported working on PS4 14.05, but the linked code is in the iHaiDeeZ/1405KEX private responsible-disclosure package.
+
+The inspected zecoxao page is a substantial 14.05 exploit implementation and contains code paths labelled for kernel read/write, DCE operations, and GoldHEN integration. This is a meaningful public-source audit lead, but it is **not yet approved for EVROSTAR reuse**: authorship/provenance, complete dependency set, exact tested commit, license/redistribution permission, external downloads, and repeatable hardware results must be checked. The repository page itself carries a third-party copyright notice; absence of a clearly verified license means EVROSTAR must not copy or rehost its code.
+
+### Immediate audit checklist
+- [ ] Record the exact upstream commit SHA and all referenced assets/dependencies.
+- [ ] Identify the original author(s) and obtain/verify redistribution permission.
+- [ ] Audit every external URL and downloaded payload; never execute an unknown remote binary.
+- [ ] Compare the upstream implementation against the wiki's 14.05 WebKit and PF_ROUTE entries.
+- [ ] Review failure paths and whether the browser may crash or force a console restart.
+- [ ] If the source is permission-cleared, prepare an isolated EVROSTAR-branded test branch without changing the current safe page.
+- [ ] Test first on the user's PS4 Slim 14.05 and record exact results; do not claim Fat/Pro support until separately verified.
+
+**Status remains: candidate implementation found; EVROSTAR integration and real-console HEN activation are not yet verified.**
