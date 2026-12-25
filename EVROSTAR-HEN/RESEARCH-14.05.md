@@ -190,3 +190,28 @@ Sources:
 - https://www.psdevwiki.com/ps4/Vulnerabilities
 - https://github.com/zecoxao/zecoxao.github.io/tree/main/exlpo
 - https://github.com/iHaiDeeZ/1405KEX
+
+
+## Update: official GoldHEN repository and 14.05 payload claim (2026-12-25)
+
+The official public repository `GoldHEN/GoldHEN` was checked directly through GitHub:
+- Its README describes GoldHEN as the HEN payload and notes that its source is currently private.
+- The public Releases API currently returns v2.4b18 as the newest release entry in that repository; its published firmware list ends at 11.00.
+- The repository's public CHANGELOG.md does not contain a v2.4b19.2 entry.
+- A separate 2026-12-22 community report reproduces a v2.4b19.2 note saying “Added support for 14.05” but also reproduces the developer warning: “No public jailbreak at the moment.” The report is secondary evidence, not a verified official release asset or exploit-chain source.
+
+### Engineering interpretation
+
+Do not treat the 14.05 GoldHEN compatibility/hotfix claim as proof that an exploit exists. It is a payload-side compatibility claim. A functioning setup still needs a public, permission-cleared and reproducible userland + kernel chain, a compatible loader, and a verified payload source.
+
+The public GoldHEN GitHub repository does not currently provide a publicly verifiable v2.4b19.2 release asset in its Releases API response. EVROSTAR will not download or rehost binaries from unofficial mirrors based only on a community post.
+
+### Gate decision
+
+**No change to launch readiness:** EVROSTAR HEN 14.05 remains research-only; launch stays disabled. Do not update the PS4 to chase a purported release.
+
+Sources:
+- Official GoldHEN repository: https://github.com/GoldHEN/GoldHEN
+- Official public releases: https://github.com/GoldHEN/GoldHEN/releases
+- Official public changelog: https://github.com/GoldHEN/GoldHEN/blob/master/CHANGELOG.md
+- Secondary report reproducing the 14.05 hotfix warning (not treated as an official binary source): https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
