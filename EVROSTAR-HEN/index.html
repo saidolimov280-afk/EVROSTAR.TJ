@@ -48,8 +48,8 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 </div>
 <div class="box warning">
 <h2>2. Безопасность запуска</h2>
-<p><strong>Внешний запуск временно отключён.</strong> EVROSTAR пока не располагает полностью проверенной и разрешённой к распространению цепочкой WebKit → Kernel → HEN Loader для PS4 14.05.</p>
-<p class="small">Не запускайте сторонние exploit-страницы и неизвестные payload-файлы через эту страницу. Сначала должны быть проверены исходники, зависимости, разрешения и безопасность обработки ошибок.</p>
+<p><strong>Добавлен внешний кандидат для PS4 14.05.</strong> EVROSTAR не копирует и не выдаёт чужую цепочку за собственную: кнопка ниже открывает отдельный сайт разработчика.</p>
+<p class="small">Кандидат не прошёл независимую проверку EVROSTAR и может завершиться ошибкой или зависанием консоли. Не обновляйте прошивку и не повторяйте неудачные попытки бесконечно. Используйте только на собственной консоли.</p>
 </div>
 <div class="box warning">
 <h2>3. Запуск HEN с PS4</h2>
@@ -88,10 +88,13 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 </div>
 <div class="box" id="startPanel">
 <h2>10. EVROSTAR HEN — START</h2>
-<p>Нажмите START на контроллере, чтобы выполнить безопасную проверку готовности. Эта кнопка не запускает эксплойт и не загружает payload.</p>
-<button id="evrostarStart" type="button">START — ПРОВЕРИТЬ ГОТОВНОСТЬ</button>
-<div id="evrostarStartStatus" class="result" aria-live="polite">Ожидание нажатия START.</div>
-<p class="small">Запуск останется заблокированным, пока все три компонента WebKit, Kernel и HEN Loader не будут проверены, разрешены и протестированы на PS4 14.05.</p>
+<p><strong>Кандидат GoldHEN для PS4 Slim 14.05:</strong> по нажатию кнопки откроется внешний PS4 Host от X-F1REBALL-X. Это не встроенная сборка EVROSTAR; исходники и файлы остаются на сайте автора.</p>
+<a class="launch" href="https://x-f1reball-x.github.io/ps4-jb/" target="_blank" rel="noopener">ОТКРЫТЬ КАНДИДАТ 14.05 — START</a>
+<p class="small">Сторонний сайт заявляет GoldHEN v2.4b19.3 для 14.05, но EVROSTAR не подтвердил запуск на твоей PS4. Если сайт загрузится, следуй только его экранным инструкциям. Возможны сбой эксплойта или перезагрузка консоли.</p>
+<hr style="border:0;border-top:1px solid #29415e;margin:16px 0">
+<p>Ниже — отдельная безопасная проверка профиля EVROSTAR. Она не запускает payload.</p>
+<button id="evrostarStart" type="button">ПРОВЕРИТЬ ГОТОВНОСТЬ EVROSTAR</button>
+<div id="evrostarStartStatus" class="result" aria-live="polite">Ожидание проверки.</div>
 </div>
 <script>
 (function(){
