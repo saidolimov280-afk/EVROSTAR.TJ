@@ -319,3 +319,17 @@ The latest public references are inconsistent and must be interpreted by scope:
 ### Updated conclusion
 
 There are community claims and payload-side compatibility claims, but EVROSTAR has not established a complete, public, permission-cleared, independently reproducible userland + kernel + HEN-loader chain for 14.05. The user's six browser API checks being available does not validate any exploit stage. Keep the EVROSTAR launch control disabled and continue static source review only.
+
+
+## Updated technical-source review — 2026-12-25
+
+The current PS4 Developer Wiki's detailed Vulnerabilities page now lists two relevant 14.05 leads:
+
+- WebKit: a CSS/font-related use-after-free implementation marked working on PS4 14.05, credited to ShiroKlein, plus a shortened reimplementation linked to zecoxao. The page describes the required font asset and the bug class. Source: https://www.psdevwiki.com/ps4/Vulnerabilities
+- Kernel: PF_ROUTE information leak / kernel path marked working on PS4 14.05, credited to ShiroKlein. The implementation link points to https://github.com/iHaiDeeZ/1405KEX.
+
+Important handling restriction: fetching the iHaiDeeZ/1405KEX README through the GitHub connector confirms that it is a **private responsible-disclosure package**, explicitly says not to publish or redistribute until vendor/program coordination, and excludes HEN/GoldHEN loading (the HEN shellcode module is an inert stub). EVROSTAR must not copy, mirror, embed, or redistribute it without written permission.
+
+The public zecoxao repository is available for static review, but public visibility alone is not a license. Its exact source revision, all dependencies/assets, and redistribution terms must be established before any reuse. The GoldHEN README documents payload features but says its source is private; a payload compatibility claim is not a full exploit chain or a loader.
+
+This corrects the previous blanket statement that no 14.05 userland/kernel candidate was listed. There are documented technical leads, but EVROSTAR still lacks a complete, permission-cleared, reproducible chain plus a lawful HEN loader. The implementation roadmap is in `IMPLEMENTATION-ROADMAP-14.05.md`.
