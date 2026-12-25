@@ -68,3 +68,13 @@ Never claim “HEN active” based only on a web page message. Require console-s
 - GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
 
 **Status: test preparation only. No EVROSTAR HEN binary or confirmed installer is provided by this document.**
+
+
+## User test environment confirmed (2026-12-25)
+
+The user confirmed directly:
+- Console: PS4 Slim
+- System Software: 14.05
+- Available for testing: yes
+
+Next controlled step: gather browser/environment diagnostics only. Do not attempt kernel exploitation or payload loading until the public source audit, license review, and full-chain compatibility checks pass.
