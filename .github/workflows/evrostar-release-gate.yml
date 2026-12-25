@@ -28,3 +28,5 @@ jobs:
           node-version: "20"
       - name: Verify manifest and fail-closed pages
         run: node EVROSTAR-HEN/tools/verify-release.mjs
+      - name: Test kernel-stage fail-closed adapter
+        run: node --test EVROSTAR-HEN/kernel/kernel-stage.test.js
