@@ -30,6 +30,8 @@ jobs:
         run: node EVROSTAR-HEN/tools/verify-release.mjs
       - name: Test artifact provenance verifier
         run: node --test EVROSTAR-HEN/tools/artifact-verifier.test.mjs
+      - name: Test candidate registry safety invariants
+        run: node --test EVROSTAR-HEN/tools/candidate-registry-verifier.test.mjs
       - name: Test console target profile validator
         run: node --test EVROSTAR-HEN/tools/target-profile.test.js
       - name: Test kernel-stage fail-closed adapter
