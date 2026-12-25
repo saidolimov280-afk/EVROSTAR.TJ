@@ -353,3 +353,39 @@ The user reports that after another attempt, the Exliation 14.05 flow again stop
 Interpretation: repeated failure at the same stage suggests a reproducible problem or incompatibility in the hosted kernel-patching/worker path, but the cause cannot be determined from the stage number alone. It does not prove that kernel patches were applied or that GoldHEN loaded. Stop repeated attempts for now; do not keep retrying the same page/flow. Request the latest full error panel/log if further diagnosis is needed.
 
 EVROSTAR remains research-only; no payload integrated; manifest empty; `launch_allowed: false`.
+
+
+## Full review after repeated user-reported failures — 2026-12-25
+
+### Repository and CI state
+
+- Current project manifest still declares `research-only`, `launch_allowed: false`, and `artifacts: []`.
+- Both browser pages were last confirmed byte-for-byte synchronized at blob SHA `a86e30011c2db6ccb167b487e3e99f74e504d08a` after the external Exliation link was added.
+- GitHub Actions for commit `fd8f93bf1aa148e06bb9f80080f98ecf96f2363d` completed successfully: repository Tests run #296 and EVROSTAR HEN safe release gate run #51.
+- These checks validate repository tests and fail-closed metadata only; they do not validate or activate a PS4 exploit.
+
+### Repeated console symptoms reported by the user
+
+- One Exliation run stopped at step 5/8, Kernel race, after a 120-second timeout.
+- A later run with the GoldHEN 14.05 payload selection reached step 7/8, Kernel patches, then failed with `TypeError: undefined is not an object (evaluating 'call.args')`, plus `WORKER-ERR` and `RUN-FAILED`.
+- The user reports the same step-7 stop occurred again.
+- During a later attempt, the PS4 browser displayed an insufficient-free-memory error while the Exliation page was at step 2/8, WebKit UAF.
+- Restarting the console and clearing browser cookies/site data did not resolve the Exliation memory error. The user clarified that the memory error occurs on Exliation, not on the EVROSTAR page.
+
+### Fresh public-source review
+
+- The live Exliation page currently advertises 14.05, says it retries up to five attempts, and identifies ExliHEN v2.4b19.3 as the 14.05 default while offering official GoldHEN v2.4b19.3 as a stock-payload test. It also describes the chain as exile entry followed by a kernel stage. This is the host's own claim, not an independent validation.
+- A separate current page view/search result displays a different default payload version (ExliHEN v2.4b18.14) and documents other add-on components. This inconsistency means the page's selected payload/version can vary by view or deployment state; record the exact URL and selected payload for each test.
+- The host still does not provide an independently reviewed, immutable complete source snapshot and clear permission for EVROSTAR to copy/rehost its exploit chain. Do not embed or redistribute it.
+- The PS4 Developer Wiki currently contains a 14.05 WebKit/kernel research lead, while the separate ConsoleMods Exploit Chart continues to describe no public complete userland+kernel jailbreak for 14.05. The kernel repository cited by the Wiki identifies itself as private responsible-disclosure material. A vulnerability lead is not the same as a public, permission-cleared, reproducible HEN chain.
+
+### Technical assessment of the user's failures
+
+- Step 5 timeout is a failure in the host's kernel-race stage; the screenshot does not identify the root cause.
+- Step 7 `call.args` TypeError is a JavaScript-side exception in the host's worker/kernel-patching path. It suggests an undefined/missing argument in that execution path, but the screenshot alone cannot prove whether kernel patches were applied or why the argument was missing.
+- The insufficient-memory message during WebKit UAF indicates the browser could not allocate enough memory for that attempt. Restart and cookie/site-data clearing did not fix it for this user. Repeated attempts may continue to destabilize or crash the browser/console session.
+- No screenshot or evidence shows a confirmed HEN notification, GoldHEN settings item, or successful post-reboot HEN state. Therefore HEN activation is **not confirmed**.
+
+### Decision and next step
+
+Stop further Exliation attempts for now. Do not delete PS4 users, initialize the console, change firmware, or keep retrying the same host. There is not enough verified source information to patch the third-party host's `call.args` failure from EVROSTAR, and EVROSTAR does not own that code. Continue only with source-level review if an authoritative, complete source revision and permission are supplied by its maintainers. Keep EVROSTAR manifest empty and launch disabled.
