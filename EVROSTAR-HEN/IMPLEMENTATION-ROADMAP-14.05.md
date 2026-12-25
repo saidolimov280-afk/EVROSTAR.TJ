@@ -87,3 +87,8 @@ Added `loader/loader-stage.js` and tests. The adapter rejects mismatched targets
 ## Source intake and review gate — 2026-12-25
 
 Added [SOURCE-INTAKE-CHECKLIST-14.05.md](./SOURCE-INTAKE-CHECKLIST-14.05.md). Every proposed WebKit, kernel, or loader component must now pass explicit provenance/license, dependency completeness, privacy/security, exact 14.05 compatibility, and hardware-evidence checks before it can enter the manifest. A public URL alone is not permission to redistribute. Any missing gate means reject/not integrated; the manifest remains empty and launch disabled.
+ 
+
+## Console validation plan — 2026-12-25
+
+Added [PS4-14.05-VALIDATION-PLAN.md](./PS4-14.05-VALIDATION-PLAN.md) and linked it from both EVROSTAR browser pages. It gives the user a repeatable, safe procedure for recording PS4 browser capabilities, manifest integrity, source permission, and hardware evidence. It does not run an exploit or mark any stage as integrated.
