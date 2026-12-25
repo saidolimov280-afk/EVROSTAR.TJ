@@ -82,3 +82,8 @@ Added `kernel/kernel-stage.js` as a fail-closed interface boundary and `kernel/k
 ## Loader-stage adapter scaffold — 2026-12-25
 
 Added `loader/loader-stage.js` and tests. The adapter rejects mismatched targets and unapproved artifacts, reports `not-integrated` when no approved loader exists, and deliberately cannot report HEN as active. CI now runs the loader tests alongside the kernel adapter tests. This is interface/test scaffolding only; no GoldHEN binary or loader code is included.
+
+
+## Source intake and review gate — 2026-12-25
+
+Added [SOURCE-INTAKE-CHECKLIST-14.05.md](./SOURCE-INTAKE-CHECKLIST-14.05.md). Every proposed WebKit, kernel, or loader component must now pass explicit provenance/license, dependency completeness, privacy/security, exact 14.05 compatibility, and hardware-evidence checks before it can enter the manifest. A public URL alone is not permission to redistribute. Any missing gate means reject/not integrated; the manifest remains empty and launch disabled.
