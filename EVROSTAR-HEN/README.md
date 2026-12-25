@@ -43,3 +43,9 @@
 ## Сайт проекта
 
 https://evrostarshop.com/EVROSTAR-HEN/
+
+## Core
+
+- [EVROSTAR HEN Core — код ва API](core/README.md)
+- [Core profile and release-gate source](core/evrostar-core.js)
+- [Core automated tests](core/evrostar-core.test.js)
