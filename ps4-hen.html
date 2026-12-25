@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>EVROSTAR HEN — PS4</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0,#19416a,#0b1220 68%);color:#f5f8fc;font:16px/1.55 system-ui,Arial,sans-serif}
+.card{width:min(100%,700px);padding:clamp(20px,5vw,34px);border:1px solid #29415e;border-radius:22px;background:#142238;box-shadow:0 20px 65px #0008}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:18px}.logo{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#24c99a,#1975d1);font-size:28px;font-weight:900}
+h1{margin:0;font-size:clamp(27px,6vw,38px)}h2{font-size:18px;margin:0 0 8px}.muted{color:#a9bbd1;margin:4px 0 0}
+.tag{display:inline-block;padding:5px 11px;border-radius:30px;background:#203c58;color:#a9d6ff;font-size:13px}
+.box{margin-top:14px;padding:16px;border:1px solid #2b405b;border-radius:13px;background:#0d1929}
+.warning{border-color:#73572b;background:#302719;color:#f5dfb6}
+label{display:block;margin:12px 0 6px;color:#c8d7e8}select,button{width:100%;padding:14px;border-radius:11px;border:1px solid #49627e;background:#172b43;color:#fff;font:inherit}
+button{cursor:pointer;background:linear-gradient(135deg,#21b987,#1677cc);border:0;font-weight:800;margin-top:10px}
+.result{font-weight:700;margin-top:10px}.small{font-size:13px;color:#9db0c6}
+a{color:#83c4ff;overflow-wrap:anywhere}.links a{display:block;margin:9px 0}
+.launch{display:block;margin-top:14px;padding:15px;text-align:center;text-decoration:none;border-radius:12px;background:linear-gradient(135deg,#21b987,#1677cc);color:white;font-weight:800}
+footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="head"><div class="logo">E</div><div><h1>EVROSTAR HEN</h1><p class="muted">HEN-проект для прошивок PS4 9.00–14.05</p></div></div>
+<span class="tag">PS4 Fat · Slim · Pro</span>
+<div class="box">
+<h2>1. Определение версии системы</h2>
+<p class="muted">Выберите фактическую версию системного ПО PS4. Автоопределение через браузер ненадёжно.</p>
+<div id="detected" class="result">Проверка браузера…</div>
+<label for="fw">Версия системного ПО PS4 (9.00–14.05)</label>
+<select id="fw">
+<option value="">Выберите версию вручную</option>
+<option>9.00</option><option>9.03</option><option>9.04</option><option>9.50</option><option>9.60</option>
+<option>10.00</option><option>10.01</option><option>10.50</option><option>10.70</option><option>10.71</option>
+<option>11.00</option><option>11.02</option><option>11.50</option><option>11.52</option>
+<option>12.00</option><option>12.02</option><option>12.50</option><option>12.52</option>
+<option>13.00</option><option>13.02</option><option>13.04</option><option>13.50</option><option>13.52</option>
+<option>14.00</option><option>14.02</option><option>14.04</option><option>14.05</option>
+</select>
+<button id="check" type="button">ПРОВЕРИТЬ ВЕРСИЮ</button>
+<div id="status" class="result" aria-live="polite">Выберите версию, чтобы увидеть информацию.</div>
+<p class="small">Автоопределение зависит от того, передаёт ли браузер PS4 номер системного ПО. Если номер не виден, ручной выбор обязателен.</p>
+</div>
+<div class="box warning">
+<h2>2. Запуск HEN с PS4</h2>
+<strong>Выберите версию и откройте соответствующий exploit-host прямо в браузере PS4.</strong>
+<p>EVROSTAR направляет на внешний источник запуска. Сам exploit и payload загружаются сторонним сайтом; EVROSTAR не содержит собственного ядрового эксплойта.</p>
+<p>Не обновляйте системное ПО ради HEN. Если запуск не удался или PS4 зависла, не повторяйте попытки бесконечно и не используйте файлы от другой прошивки.</p>
+</div>
+<div class="box">
+<h2>3. Запуск по выбранной версии</h2>
+<p id="routeText">Выберите версию PS4 и нажмите «Проверить».</p>
+<a id="routeLink" class="launch" href="https://consolemods.org/wiki/PS4:Standard_Jailbreak" target="_blank" rel="noopener" style="display:none">ОТКРЫТЬ HEN ДЛЯ МОЕЙ ВЕРСИИ</a>
+<p class="small">Для 14.05 доступность GoldHEN payload не означает наличие публичного эксплойта. Сторонний host сообщает о поддержке, но независимые источники предупреждают, что публичный jailbreak может отсутствовать. Используйте на свой риск.</p>
+</div>
+<div class="box links">
+<h2>Полезные ссылки</h2>
+<a href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">Официальные релизы GoldHEN</a>
+<a href="https://github.com/saidolimov280-afk/EVROSTAR.TJ/tree/main/EVROSTAR-HEN" target="_blank" rel="noopener">Проект EVROSTAR HEN на GitHub</a>
+</div>
+<footer>EVROSTAR HEN · Неофициальный проект сообщества · Не связан с Sony</footer>
+</main>
+<script>
+(function(){
+ const fw=document.getElementById('fw'), detected=document.getElementById('detected'), status=document.getElementById('status');
+ const ua=navigator.userAgent||'';
+ const m=ua.match(/PlayStation\s*4[^0-9]*([0-9]+\.[0-9]+)/i);
+ if(m){detected.textContent='Возможная версия из User-Agent: '+m[1]+' (проверьте вручную).';}
+ else{detected.textContent='Версия системы автоматически не обнаружена. Выберите её вручную.';}
+ document.getElementById('check').addEventListener('click',function(){
+   const v=fw.value;
+   if(!v){status.textContent='Сначала выберите версию прошивки.';return;}
+   status.textContent=v+' выбрана. Нажмите кнопку ниже на PS4, чтобы открыть подходящий внешний host или руководство.';
+   const exliation=['12.50','12.52','13.52','14.00','14.02','14.04','14.05'];
+   const route=document.getElementById('routeLink');
+   const routeText=document.getElementById('routeText');
+   if(exliation.includes(v)){
+     route.href='https://ps4.exliation.dev/';
+     routeText.textContent='Версия '+v+': сторонний host заявляет поддержку. Откройте его на PS4; успешный запуск не гарантирован.';
+   }else{
+     route.href='https://consolemods.org/wiki/PS4:Standard_Jailbreak';
+     routeText.textContent='Версия '+v+': откройте руководство и выберите точную прошивку. Не используйте payload от другой версии.';
+   }
+   route.style.display='block';
+ });
+})();
+</script>
+</body>
+</html>
