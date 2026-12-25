@@ -109,3 +109,18 @@ The PS4 browser diagnostic now additionally reports these API capabilities witho
 - navigator.sendBeacon
 
 These checks were added because a newly reported 14.05 browser-chain candidate appears to rely on several of these browser APIs. The diagnostic also reports whether sendBeacon exists; it does not transmit any report. This is a capability check only and cannot prove that the exploit itself works.
+
+
+## User-confirmed browser API retest — 2026-12-25
+
+The user reran the six read-only diagnostics on PS4 Slim / system software 14.05 and reported **“Доступен”** for all six:
+- BigInt
+- FontFace API
+- document.fonts
+- Web Worker
+- DataView BigInt read/write methods
+- navigator.sendBeacon
+
+This confirms that the browser reports these APIs as available on the user's console. It is capability-level evidence only: it does not establish exploit reliability, kernel access, loader compatibility, or HEN activation. EVROSTAR's sendBeacon check only detects API availability and does not send the diagnostic report. No third-party exploit host or payload was run during this test.
+
+The detailed observations are recorded in `TEST-PLAN-PS4-SLIM-14.05.md`. The project remains research-only and the launch control remains disabled.
