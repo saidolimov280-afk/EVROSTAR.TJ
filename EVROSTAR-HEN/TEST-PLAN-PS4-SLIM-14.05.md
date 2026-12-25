@@ -95,3 +95,9 @@ Interpretation:
 - Kernel privilege and GoldHEN payload loading remain **not tested**.
 
 Next safe step: continue with non-invasive browser checks and source/compatibility review. Do not attempt kernel exploitation or payload loading until the public source audit, license review, and full-chain compatibility checks pass.
+
+
+## Display resolution reported by user (2026-12-25)
+
+- PS4 browser diagnostic screen resolution: **1920 × 1080**.
+- This is consistent with a Full HD display mode; it is a browser/display diagnostic only and does not confirm exploit compatibility or HEN activation.
