@@ -140,3 +140,23 @@ No exploit, kernel payload, or HEN activation was attempted during this identifi
 The diagnostic page now reports BigInt, FontFace, document.fonts, Web Worker, DataView BigInt methods, and sendBeacon availability. These are read-only capability checks. They do not execute an exploit and do not send the report anywhere.
 
 **Pending on-console retest:** the user should rerun the browser diagnostic and report the values for these six rows. Do not open the newly reported third-party 14.05 exploit host for this test.
+
+
+## Additional browser API retest results (2026-12-25)
+
+The user reran the six read-only API diagnostics on the target PS4 Slim / system software 14.05 and reported **“Доступен” (Available)** for every item:
+- BigInt: Available.
+- FontFace API: Available.
+- document.fonts: Available.
+- Web Worker: Available.
+- DataView BigInt read/write methods: Available.
+- navigator.sendBeacon: Available.
+
+Interpretation:
+- All six browser capability checks are now user-confirmed as available on this console/browser.
+- This is useful compatibility evidence for evaluating browser-side requirements of the newly reported candidate.
+- API presence alone does not verify that a specific exploit runs, that a kernel stage succeeds, that a loader works, or that HEN can be activated.
+- The sendBeacon result confirms API availability only; EVROSTAR diagnostics do not transmit the user's report.
+- No third-party exploit host was opened and no exploit or payload was executed during this test.
+
+Next step: incorporate these observations into static compatibility research only. Keep the launch control disabled until a complete, permission-cleared, independently reproducible 14.05 chain and loader are established.
