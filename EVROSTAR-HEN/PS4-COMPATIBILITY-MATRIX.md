@@ -67,3 +67,9 @@ Community posts and videos have recently claimed a public 14.05 jailbreak. Their
 ## New upstream candidate — audit required (2026-12-25)
 
 A public 14.05 implementation page has been located at https://github.com/zecoxao/zecoxao.github.io/blob/main/exlpo/index.html. The PS4 Developer Wiki lists 14.05 WebKit implementations and a 14.05 PF_ROUTE kernel lead. This materially advances research, but source provenance, redistribution license, dependencies, remote payloads, and reproducible HEN activation still require review. No EVROSTAR release is marked supported until these checks and a physical test pass.
+
+## New host review — 2026-12-25
+
+A newly posted community claim links to https://mansoor0x.github.io/exlpo/ and its source repository https://github.com/mansoor0x/exlpo. Static review found that the repository's complete tree lacks the required `f.ttf` file requested by `index.html`; the page auto-starts its exploit routine, hides its controls, and sends logs to a same-origin `/result` endpoint. No recognized license or redistribution permission was found. The source was not executed.
+
+This candidate is **not approved for EVROSTAR use** and must not be opened on the user's PS4. It does not change the matrix: PS4 Slim 14.05 remains research-only until a complete, permission-cleared chain is independently reproduced on hardware.
