@@ -80,3 +80,10 @@ This candidate is **not approved for EVROSTAR use** and must not be opened on th
 **EVROSTAR status: NOT VERIFIED / RESEARCH ONLY.** The detailed ConsoleMods Exploit Chart explicitly reports no public userland and no public kernel exploit for 14.05, despite a separate Getting Started page's less-specific statement about an unstable WebKit implementation. A GoldHEN v2.4b19.2 report lists 14.05 payload support but repeats the developer's warning that no public jailbreak is available. A Reddit claim links a host whose reviewed source has unresolved missing-asset, automatic-execution, logging, and licensing issues. The private iHaiDeeZ disclosure package is root-only and excludes HEN loading.
 
 Do not mark 14.05 as supported based on API availability or GoldHEN payload compatibility alone. Support requires a complete, licensed, reproducible userland + kernel + loader chain and physical-console verification.
+
+
+## Corrected 14.05 research status — 2026-12-25
+
+The detailed PS4 Developer Wiki lists a WebKit UAF implementation marked working on 14.05 and a PF_ROUTE kernel information-leak implementation marked working on 14.05. The WebKit list links to a public zecoxao source tree; the PF_ROUTE link points to iHaiDeeZ/1405KEX. The latter README explicitly labels its package private responsible-disclosure and excludes HEN/GoldHEN loading. The public WebKit tree still needs exact-revision, dependency, and license review.
+
+Therefore the matrix should distinguish **technical candidates listed** from **EVROSTAR integration approved**. 14.05 has documented research leads, but EVROSTAR is still NOT VERIFIED / RESEARCH ONLY because a lawful complete chain and HEN loader have not been established and tested on the target console.
