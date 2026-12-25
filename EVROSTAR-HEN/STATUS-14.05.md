@@ -239,3 +239,22 @@ A fresh read of the current default-branch copies now returns the same blob SHA 
 
 EVROSTAR remains **RESEARCH ONLY**. The manifest remains empty and `launch_allowed: false`; no exploit, kernel chain, or HEN loader is activated or approved.
 
+## Fresh 14.05 source audit — 2026-12-25
+
+A new check of the PS4 Developer Wiki identifies a more specific 14.05 WebKit candidate than the earlier notes:
+
+- `CSSSegmentedFontFace::fontRanges()` use-after-free, with a shortened reimplementation attributed to zecoxao and a ShiroKlein implementation marked working on PS4 14.05. The Wiki describes the PoC as depending on a separate `f.ttf` font asset. This is a research lead, not permission to copy or ship the implementation.
+- The Wiki also lists a PF_ROUTE routing-socket information-leak/kernel implementation for 14.05, attributed to ShiroKlein and confirmed as affecting 14.05.
+- The linked kernel disclosure repository `iHaiDeeZ/1405KEX` explicitly labels its package private responsible-disclosure material and says not to publish or redistribute it before coordination with the vendor/program. Its README states that HEN/GoldHEN loading is excluded and replaced by an inert stub. EVROSTAR must not copy, mirror, bundle, or execute that package.
+- SiSTRo's GoldHEN v2.4b19.2 beta description explicitly says 14.05 support was added to help exploit developers even though no public exploits existed, and says the author does not have an exploit. Therefore this is a payload-side target build, not a jailbreak entry point.
+
+References:
+- PS4 Developer Wiki WebKit and kernel entries: https://www.psdevwiki.com/ps4/Vulnerabilities
+- Private disclosure README (status/scope only): https://github.com/iHaiDeeZ/1405KEX/blob/main/README.md
+- GoldHEN v2.4b19.2 maintainer note: https://ko-fi.com/s/547f448f40
+- Conflicting community exploit chart: https://consolemods.org/wiki/PS4:Exploit_Chart
+
+### EVROSTAR decision
+
+The research now identifies a possible 14.05 userland candidate, a kernel vulnerability lead, and a GoldHEN payload build. It does **not** provide EVROSTAR with a permission-cleared, public, complete, reproducible chain. The kernel implementation is explicitly private-disclosure material, and the GoldHEN author says there is no public exploit. Do not enable launch or tell the user to run the private disclosure host. Continue with independent, original development only where it does not reuse restricted code, and require lawful source access and repeatable real-console validation before release.
+
