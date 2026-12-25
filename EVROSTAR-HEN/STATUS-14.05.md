@@ -389,3 +389,29 @@ EVROSTAR remains research-only; no payload integrated; manifest empty; `launch_a
 ### Decision and next step
 
 Stop further Exliation attempts for now. Do not delete PS4 users, initialize the console, change firmware, or keep retrying the same host. There is not enough verified source information to patch the third-party host's `call.args` failure from EVROSTAR, and EVROSTAR does not own that code. Continue only with source-level review if an authoritative, complete source revision and permission are supplied by its maintainers. Keep EVROSTAR manifest empty and launch disabled.
+
+
+
+## New public-claim review — 2026-12-25 (evening)
+
+A fresh web review found additional community claims about PS4 14.05, but they do not yet establish a safe, reproducible EVROSTAR integration:
+
+- A Reddit post dated 2026-12-24 claims a public WebKit jailbreak and links to a third-party host. This is a community claim, not a verified source release.
+- A GBAtemp discussion includes user reports that the `mansoor0x/exlpo` page can work after many attempts, while another post describes a 14.05 kernel exploit with no HEN attached and warns that it is unstable. These are anecdotal reports; they do not supply a permission-cleared, complete source chain.
+- ConsoleMods' current Exploit Chart continues to classify 14.05 as having no public userland + kernel jailbreak. Its current FAQ describes implemented support through 14.02 and separately discusses 14.04, but does not establish a 14.05 chain.
+- The official GoldHEN GitHub Releases page still lists v2.4b18 as its latest formal release and lists firmware support through 11.00. Community claims about v2.4b19.x or a 14.05-specific payload must not be confused with an official, independently verified complete jailbreak chain.
+- A separate commercial/community guide claims 14.05 support with GoldHEN v2.4b19.2, but this conflicts with the exploit chart and official release information and does not provide sufficient source provenance for EVROSTAR adoption.
+
+References checked:
+- https://consolemods.org/wiki/PS4:Exploit_Chart
+- https://consolemods.org/wiki/PS4:FAQ
+- https://github.com/GoldHEN/GoldHEN/releases
+- https://www.reddit.com/r/ps4homebrew/comments/1ysfe7j/ps4_1405_jailbreak_released/
+- https://gbatemp.net/threads/ps4-exploit-guide.497858/page-1452
+- https://www.consolemodding.it/en/blogs/guide/ps5-ps4-jailbreak-firmware-list
+
+### EVROSTAR decision
+
+These reports justify continuing source monitoring, not activating the launch path. The user's own earlier tests of Exliation repeatedly failed at Kernel race, Kernel patches (`call.args` / `WORKER-ERR`), and WebKit memory allocation. The user also reported that rebooting and clearing browser data did not resolve the memory failure. Do not ask the user to repeat those attempts.
+
+Keep `manifest.json` at `research-only`, `launch_allowed: false`, and `artifacts: []`. Do not copy third-party exploit code, private disclosure code, or binaries into EVROSTAR without verified source provenance and permission. No HEN activation has been established on the target PS4 Slim 14.05.
