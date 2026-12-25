@@ -143,3 +143,15 @@ The verifier and current repository contents were statically cross-checked:
 - Manifest remains `research-only`, `launch_allowed: false`, with an empty artifact list.
 
 The GitHub Actions workflow has been added but its hosted run result has not yet been observed. This is repository configuration validation only, not a console exploit or HEN test.
+
+
+## GitHub Actions release-gate run — 2026-12-25
+
+The first push-triggered run of `EVROSTAR HEN safe release gate` completed successfully.
+
+- Workflow run: https://github.com/saidolimov280-afk/EVROSTAR.TJ/actions/runs/51781423225
+- Job: `verify-research-only-config`
+- Result: `success`
+- Steps completed successfully: checkout, Node.js setup, and `node EVROSTAR-HEN/tools/verify-release.mjs`.
+
+This confirms the repository metadata checks pass: manifest digest/schema, disabled launch policy, empty artifact list, and synchronized browser pages. It does not test or activate a PS4 exploit, kernel stage, HEN loader, or payload.
