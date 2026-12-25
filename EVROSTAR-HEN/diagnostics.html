@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>EVROSTAR HEN — Диагностика браузера</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#0b1220;color:#f4f7fb;font:16px/1.5 Arial,sans-serif}
+main{max-width:720px;margin:20px auto;padding:22px;border:1px solid #29415e;border-radius:18px;background:#142238}
+h1{margin-top:0}p{color:#b7c8dc}.item{padding:12px;margin:9px 0;background:#0d1929;border:1px solid #2b405b;border-radius:10px}
+.name{font-weight:bold}.value{display:block;color:#9ed9ff;overflow-wrap:anywhere;margin-top:4px}
+button{padding:13px 16px;border:0;border-radius:9px;background:#1677cc;color:white;font-weight:bold;font-size:16px}
+.note{padding:13px;background:#302719;border:1px solid #73572b;border-radius:10px;color:#f5dfb6}
+a{color:#83c4ff}
+</style>
+</head>
+<body>
+<main>
+<h1>EVROSTAR HEN — Санҷиши браузер</h1>
+<p>Ин саҳифа танҳо маълумоти браузерро мехонад. Ҳеҷ exploit, payload ё тағйирот ба PS4 иҷро намекунад.</p>
+<div id="results"></div>
+<button type="button" onclick="runCheck()">САНҶИШИ ДУБОРА</button>
+<p class="note">Муҳим: натиҷаи ин санҷиш танҳо қобилияти браузерро нишон медиҳад. Он маънои фаъол шудани jailbreak ё HEN-ро надорад.</p>
+<p><a href="./">Бозгашт ба EVROSTAR HEN</a></p>
+</main>
+<script>
+function runCheck(){
+ var out=document.getElementById('results');
+ var ua=navigator.userAgent||'Маълум нест';
+ var rows=[
+  ['User-Agent',ua],
+  ['Пайвастшавӣ',navigator.onLine?'Онлайн':'Офлайн'],
+  ['JavaScript','Фаъол'],
+  ['WebAssembly',typeof WebAssembly!=='undefined'?'Дастгирӣ мешавад':'Дастгирӣ намешавад'],
+  ['WebGL',(function(){try{var c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'));}catch(e){return false;}})()?'Дастгирӣ мешавад':'Дастгирӣ намешавад'],
+  ['Андозаи экран',screen.width+' × '+screen.height],
+  ['Андозаи равзана',window.innerWidth+' × '+window.innerHeight],
+  ['Забони браузер',navigator.language||'Маълум нест'],
+  ['Cookie',navigator.cookieEnabled?'Фаъол':'Ғайрифаъол']
+ ];
+ var html='';
+ for(var i=0;i<rows.length;i++){
+  html+='<div class="item"><span class="name">'+rows[i][0]+'</span><span class="value"></span></div>';
+ }
+ out.innerHTML=html;
+ var vals=out.getElementsByClassName('value');
+ for(var j=0;j<rows.length;j++){vals[j].textContent=rows[j][1];}
+}
+runCheck();
+</script>
+</body>
+</html>
