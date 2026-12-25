@@ -45,17 +45,16 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <p class="small">Автоопределение зависит от того, передаёт ли браузер PS4 номер системного ПО. Если номер не виден, ручной выбор обязателен.</p>
 </div>
 <div class="box warning">
-<h2>2. Как запустить HEN</h2>
-<strong>EVROSTAR — это меню выбора совместимого метода, а не собственный эксплойт.</strong>
-<p>Эксплойт запускается на самой PS4 через её браузер или другой предусмотренный для прошивки способ. Нельзя безопасно запустить его одним нажатием с телефона или обычной веб-страницы.</p>
-<p>Не обновляйте системное ПО ради HEN. Выбирайте только метод, прямо указанный для вашей точной версии.</p>
+<h2>2. Запуск HEN с PS4</h2>
+<strong>Выберите версию и откройте соответствующий exploit-host прямо в браузере PS4.</strong>
+<p>EVROSTAR направляет на внешний источник запуска. Сам exploit и payload загружаются сторонним сайтом; EVROSTAR не содержит собственного ядрового эксплойта.</p>
+<p>Не обновляйте системное ПО ради HEN. Если запуск не удался или PS4 зависла, не повторяйте попытки бесконечно и не используйте файлы от другой прошивки.</p>
 </div>
 <div class="box">
-<h2>3. Открыть подходящий источник</h2>
-<p id="routeText">Сначала выберите версию PS4 и нажмите «Проверить».</p>
-<a id="routeLink" class="launch" href="https://consolemods.org/wiki/PS4:Standard_Jailbreak" target="_blank" rel="noopener" style="display:none">ОТКРЫТЬ ИНСТРУКЦИЮ ДЛЯ МОЕЙ ВЕРСИИ</a>
-<p><a href="https://ps4.exliation.dev/" target="_blank" rel="noopener">Альтернативный exploit-host (проверьте список поддерживаемых версий)</a></p>
-<p class="small">Сторонние сайты не принадлежат EVROSTAR. Успех не гарантирован; не вводите данные PSN и не устанавливайте неизвестные файлы.</p>
+<h2>3. Запуск по выбранной версии</h2>
+<p id="routeText">Выберите версию PS4 и нажмите «Проверить».</p>
+<a id="routeLink" class="launch" href="https://consolemods.org/wiki/PS4:Standard_Jailbreak" target="_blank" rel="noopener" style="display:none">ОТКРЫТЬ HEN ДЛЯ МОЕЙ ВЕРСИИ</a>
+<p class="small">Для 14.05 доступность GoldHEN payload не означает наличие публичного эксплойта. Сторонний host сообщает о поддержке, но независимые источники предупреждают, что публичный jailbreak может отсутствовать. Используйте на свой риск.</p>
 </div>
 <div class="box links">
 <h2>Полезные ссылки</h2>
@@ -74,16 +73,16 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
  document.getElementById('check').addEventListener('click',function(){
    const v=fw.value;
    if(!v){status.textContent='Сначала выберите версию прошивки.';return;}
-   status.textContent=v+' выбрана. Откройте инструкцию для точной прошивки на самой PS4.';
+   status.textContent=v+' выбрана. Нажмите кнопку ниже на PS4, чтобы открыть подходящий внешний host или руководство.';
    const exliation=['12.50','12.52','13.52','14.00','14.02','14.04','14.05'];
    const route=document.getElementById('routeLink');
    const routeText=document.getElementById('routeText');
    if(exliation.includes(v)){
      route.href='https://ps4.exliation.dev/';
-     routeText.textContent='Для '+v+' эта версия указана среди поддерживаемых на стороннем exploit-host. Это не гарантия успешного запуска.';
+     routeText.textContent='Версия '+v+': сторонний host заявляет поддержку. Откройте его на PS4; успешный запуск не гарантирован.';
    }else{
      route.href='https://consolemods.org/wiki/PS4:Standard_Jailbreak';
-     routeText.textContent='Для '+v+' откройте руководство и выберите строго свою версию и метод. Не используйте payload от другой прошивки.';
+     routeText.textContent='Версия '+v+': откройте руководство и выберите точную прошивку. Не используйте payload от другой версии.';
    }
    route.style.display='block';
  });
