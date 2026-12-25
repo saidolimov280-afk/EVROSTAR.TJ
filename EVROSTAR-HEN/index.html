@@ -124,7 +124,7 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 
 <div class="box" id="henChoice">
 <h2>Выбор HEN для EVROSTAR 14.05</h2>
-<p>Выберите один из вариантов. Выбор сохраняется только на этой странице; оба варианта пока заблокированы, поскольку совместимая публичная цепочка эксплойта и загрузчика для 14.05 не подтверждена.</p>
+<p>Выберите GoldHEN или ExliHEN. Выбор сохраняется в браузере PS4 и восстанавливается при следующем открытии страницы. Проверка выбора работает; реальная активация пока отключена, поскольку полная цепочка для 14.05 не подтверждена.</p>
 <label for="henType">Тип HEN</label>
 <select id="henType">
 <option value="goldhen">GoldHEN v2.4b19.x — payload-кандидат</option>
@@ -140,10 +140,35 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
  var start=document.getElementById('henChoiceStart');
  var status=document.getElementById('henChoiceStatus');
  if(!choice||!start||!status)return;
- start.addEventListener('click',function(){
-  var name=choice.value==='goldhen'?'GoldHEN':'ExliHEN';
-  status.textContent=name+' интихоб шуд. START қабул шуд, аммо фаъолсозӣ манъ аст: занҷири пурраи иҷозатдодашуда ва санҷидашуда барои PS4 14.05 дастрас нест. HEN фаъол нашуд.';
+ var storageKey='evrostar-hen-choice-v1';
+ try{
+  var saved=localStorage.getItem(storageKey);
+  if(saved==='goldhen'||saved==='exlihen')choice.value=saved;
+ }catch(e){}
+ function saveChoice(){
+  try{localStorage.setItem(storageKey,choice.value);}catch(e){}
+ }
+ choice.addEventListener('change',function(){
+  saveChoice();
+  status.textContent=(choice.value==='goldhen'?'GoldHEN':'ExliHEN')+' интихоб шуд ва дар браузер нигоҳ дошта шуд. Барои санҷиш START-ро пахш кунед.';
  });
+ start.addEventListener('click',function(){
+  saveChoice();
+  start.disabled=true;
+  var name=choice.value==='goldhen'?'GoldHEN':'ExliHEN';
+  var model=document.getElementById('model');
+  var firmware=document.getElementById('fw');
+  var target=!!(model&&firmware&&model.value==='PS4 Slim'&&firmware.value==='14.05');
+  window.setTimeout(function(){
+   if(!target){
+    status.textContent='САНҶИШ ҚАТЪ ШУД: аввал PS4 Slim ва версияи 14.05-ро интихоб кунед ва «ПРОВЕРИТЬ ВЕРСИЮ»-ро пахш кунед. HEN фаъол нашуд.';
+   }else{
+    status.textContent='САНҶИШ МУВАФФАҚ: интихоби '+name+' сабт шуд; PS4 Slim 14.05 муайян гардид. ФАЪОЛСОЗӢ ҲАНӮЗ МАНЪ АСТ: WebKit → Kernel → HEN Loader пурра тасдиқ нашудааст. HEN фаъол нашуд.';
+   }
+   start.disabled=false;
+  },150);
+ });
+ status.textContent='Интихоби ҳозира: '+(choice.value==='goldhen'?'GoldHEN':'ExliHEN')+'. Барои санҷиш START-ро пахш кунед.';
 })();
 </script>
 
