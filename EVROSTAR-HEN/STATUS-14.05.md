@@ -38,7 +38,7 @@ These are browser/UI observations only. They do not prove WebKit exploitation, k
 
 ## Release decision
 
-<badge>Research only</badge>
+**Status: RESEARCH ONLY**
 
 EVROSTAR does **not** currently provide a verified, permission-cleared, reproducible public exploit chain and HEN loader for PS4 Slim 14.05. The launch control must remain disabled.
 
