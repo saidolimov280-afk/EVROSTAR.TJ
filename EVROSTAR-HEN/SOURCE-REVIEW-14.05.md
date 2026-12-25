@@ -75,3 +75,17 @@
 ### Решение
 
 Технические сведения о WebKit и kernel-компонентах для 14.05 теперь лучше подтверждены внешней исследовательской документацией. Но это **не меняет решение по интеграции**: частный disclosure-пакет не копировать и не распространять, а у публичной сокращённой WebKit-реализации отдельно проверить лицензию, зависимости и происхождение. EVROSTAR пока не запускает эти файлы и не заявляет, что HEN активирован.
+
+
+## Update: disclosure README reviewed (2026-12-25)
+
+The README for iHaiDeeZ/1405KEX was fetched directly from the upstream repository. It states:
+
+- The package is private responsible-disclosure material and must not be published or redistributed until coordinated with the vendor/program.
+- Its reported PS4 14.05 result is a **root-only** chain.
+- HEN and GoldHEN loading are explicitly out of scope; the package excludes loaders/payloads and uses an inert HEN shellcode stub.
+- The README reports a small trial sample and describes the exploit as stochastic. Its listed root successes are not a broad reliability guarantee.
+
+This confirms that the disclosure package is not an EVROSTAR HEN and cannot be treated as a redistributable public kernel module. We will not copy, mirror, embed, or execute it.
+
+**Required next gate:** obtain written authorization from the responsible authors/program before any access or redistribution beyond public documentation; independently verify whether a separately licensed HEN loader and a public, compatible 14.05 chain exist. Until then, the EVROSTAR launch control stays disabled.
