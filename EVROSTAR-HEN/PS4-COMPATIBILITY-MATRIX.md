@@ -62,3 +62,8 @@ The project targets Fat, Slim, and Pro, but no all-model claim is made until eac
 ## Verification note — 2026-12-25
 
 Community posts and videos have recently claimed a public 14.05 jailbreak. Their extracted links do not identify a verifiable source repository or reproducible full chain. This is not enough to change the EVROSTAR status. Keep 14.05 marked **not verified** until a public, licensed, complete chain and GoldHEN load are independently reproduced on physical hardware.
+
+
+## New upstream candidate — audit required (2026-12-25)
+
+A public 14.05 implementation page has been located at https://github.com/zecoxao/zecoxao.github.io/blob/main/exlpo/index.html. The PS4 Developer Wiki lists 14.05 WebKit implementations and a 14.05 PF_ROUTE kernel lead. This materially advances research, but source provenance, redistribution license, dependencies, remote payloads, and reproducible HEN activation still require review. No EVROSTAR release is marked supported until these checks and a physical test pass.
