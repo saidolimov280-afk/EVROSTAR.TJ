@@ -205,3 +205,17 @@ The latest push-triggered workflows for commit `61099e20d2b20eb14e88666c0c827c70
 Added `SOURCE-INTAKE-CHECKLIST-14.05.md` and linked it from the implementation roadmap. It defines mandatory source permission, dependency, privacy, target compatibility, SHA-256, and hardware-evidence checks before any third-party artifact can be approved.
 
 These CI results validate repository tests and research-only release controls. They do not validate a PS4 exploit, kernel privilege, HEN payload, or activation on the console. The manifest remains empty; launch remains disabled.
+
+
+## Validation plan published — 2026-12-25
+
+Added `PS4-14.05-VALIDATION-PLAN.md` and linked it from both the main EVROSTAR page and standalone PS4 page. The plan separates browser capability checks from userland execution, kernel access, loader handoff, and actual HEN activation. It requires source permission, immutable revisions, dependency review, integrity hashes, and repeatable hardware evidence before any release.
+
+A fresh ConsoleMods Getting Started page now describes 14.05 as having an unstable WebKit implementation; it does not establish a complete public kernel-to-HEN chain. The PS4 Developer Wiki lists a 14.05 PF_ROUTE kernel implementation, but the linked iHaiDeeZ package explicitly identifies itself as private responsible-disclosure material and prohibits publication/redistribution pending coordination. These references therefore do not authorize EVROSTAR to bundle that kernel package.
+
+References:
+- https://consolemods.org/wiki/PS4:Getting_Started
+- https://www.psdevwiki.com/ps4/Vulnerabilities
+- https://github.com/iHaiDeeZ/1405KEX
+
+The main and standalone pages remain intended to be byte-for-byte identical. Manifest remains research-only, empty, and launch-disabled. No exploit or payload was added or executed.
