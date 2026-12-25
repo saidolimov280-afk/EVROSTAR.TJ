@@ -28,6 +28,8 @@ jobs:
           node-version: "20"
       - name: Verify manifest and fail-closed pages
         run: node EVROSTAR-HEN/tools/verify-release.mjs
+      - name: Test PS4 page and inline JavaScript
+        run: node --test EVROSTAR-HEN/tools/ps4-page-smoke.test.mjs
       - name: Test artifact provenance verifier
         run: node --test EVROSTAR-HEN/tools/artifact-verifier.test.mjs
       - name: Test candidate registry safety invariants
