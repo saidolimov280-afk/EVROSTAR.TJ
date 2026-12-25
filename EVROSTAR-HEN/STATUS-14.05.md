@@ -77,3 +77,10 @@ The source was inspected statically through GitHub; it was not executed. The rep
 This is a serious research lead, but **not approved for EVROSTAR use**. The missing required asset, automatic privileged exploit execution, log transmission, absent license/permission, and lack of independently reproducible testing mean the user should not open this host on their PS4. This review does not prove the exploit is false or malicious; it means its completeness, safety, privacy, permissions, and reliability are not established.
 
 **Project status remains RESEARCH ONLY.** EVROSTAR launch remains disabled.
+
+
+## Browser API retest — 2026-12-25
+
+On the target PS4 Slim / system software 14.05, the user reported **“Доступен” (Available)** for all six read-only browser API checks: BigInt, FontFace API, document.fonts, Web Worker, DataView BigInt read/write methods, and navigator.sendBeacon.
+
+This improves the browser capability picture for static compatibility research, but does not prove that the reported candidate exploit works, that kernel privilege can be obtained, or that a HEN loader is compatible. No third-party host or payload was run. EVROSTAR remains **RESEARCH ONLY** and the launch control remains disabled.
