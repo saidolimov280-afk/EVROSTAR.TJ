@@ -215,3 +215,37 @@ Sources:
 - Official public releases: https://github.com/GoldHEN/GoldHEN/releases
 - Official public changelog: https://github.com/GoldHEN/GoldHEN/blob/master/CHANGELOG.md
 - Secondary report reproducing the 14.05 hotfix warning (not treated as an official binary source): https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
+
+## Update: fresh 14.05 status cross-check (2026-12-25)
+
+### PS4 Developer Wiki
+A fresh page review now lists:
+- A WebKit FontCascadeFonts use-after-free for PS4 up to 14.05, with a ShiroKlein implementation marked as working on PS4 14.05.
+- A PF_ROUTE routing-socket information-leak/kernel path for PS4 up to 14.05, with a ShiroKlein implementation marked as working on PS4 14.05.
+- The linked PF_ROUTE/FontCascadeFonts implementation material points into iHaiDeeZ/1405KEX, whose README identifies it as private responsible-disclosure material and says not to publish or redistribute before coordination.
+- MSG_PEEK is listed as patched since PS4 14.05; the 14.04 MSG_PEEK chain is not a 14.05 solution.
+
+These are meaningful technical research leads, but the private-disclosure restriction prevents EVROSTAR from copying, mirroring, embedding, or distributing that implementation.
+
+### Official GoldHEN repository check
+The official GitHub repository and Releases API were checked directly:
+- The newest release entry returned by the official public Releases API is **v2.4b18** (published 2024-10-28).
+- Its published firmware list ends at 11.00.
+- The public repository metadata reports no recognized license.
+- A separate secondary report dated 2026-12-22 discusses a claimed **v2.4b19.2** hotfix with a 14.05 compatibility note, but reproduces the developer warning: **“No public jailbreak at the moment.”**
+- The v2.4b19.2 report is not an official release asset in the public GitHub Releases API response checked here.
+
+Do not treat a payload-side compatibility/hotfix claim as proof that a public exploit chain is available.
+
+### Conflicting community claims
+A separate community guide updated 2026-12-24 claims PS4 14.05 can be jailbroken with GoldHEN v2.4b19.2. This conflicts with the cited hotfix warning and the absence of a corresponding official public release asset in the official Releases API response. Until an attributable, permission-cleared public source and reproducible test evidence are available, EVROSTAR will not present this claim as confirmed.
+
+### Decision
+**EVROSTAR HEN 14.05 remains research-only.** The project has not verified a permission-cleared, publicly distributable, reproducible end-to-end chain plus HEN loader for the user's PS4 Slim 14.05. No exploit or payload has been run on the user's console.
+
+Sources checked:
+- PS4 Developer Wiki vulnerabilities: https://www.psdevwiki.com/ps4/Vulnerabilities
+- Private disclosure README (scope/status only; do not redistribute): https://github.com/iHaiDeeZ/1405KEX/blob/main/README.md
+- Official GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
+- Secondary v2.4b19.2 report: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
+- Conflicting community guide: https://www.consolemodding.it/en/blogs/guide/ps5-ps4-jailbreak-firmware-list
