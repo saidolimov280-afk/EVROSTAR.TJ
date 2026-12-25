@@ -230,3 +230,12 @@ Added:
 - `blockchain/audit-chain.test.js` and README documentation.
 
 The release-gate workflow now runs both new test suites. The local audit chain is a tamper-evident project log prototype, not a decentralized blockchain or cryptocurrency, and it does not approve or validate exploit binaries. EVROSTAR remains research-only; no actual jailbreak chain or HEN payload has been added.
+
+## Release-gate follow-up — 2026-12-25
+
+The push-triggered release-gate run for commit `0652818f2f86d4c4999080bd8aba88d6223f4e6d` failed at the page-sync check: at that run's checkout, `EVROSTAR-HEN/index.html` and `ps4-hen.html` differed. The remaining release-gate test steps were skipped. The separate repository Tests workflow for that commit completed successfully.
+
+A fresh read of the current default-branch copies now returns the same blob SHA for both pages (`81582799a4d916bf9a567b17c14e67b5d01f0527`, 20,379 bytes each), so the current copies are synchronized. This is a repository-state check; it does not establish that the previously failed run passed. The release gate must be run again on a new commit to verify the synchronized state.
+
+EVROSTAR remains **RESEARCH ONLY**. The manifest remains empty and `launch_allowed: false`; no exploit, kernel chain, or HEN loader is activated or approved.
+
