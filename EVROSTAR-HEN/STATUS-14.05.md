@@ -219,3 +219,14 @@ References:
 - https://github.com/iHaiDeeZ/1405KEX
 
 The main and standalone pages remain intended to be byte-for-byte identical. Manifest remains research-only, empty, and launch-disabled. No exploit or payload was added or executed.
+
+
+## Chain Block and local audit chain added — 2026-12-25
+
+Added:
+- `chain/chain-block.js`: combines the WebKit, Kernel, and Loader readiness contracts into ordered link statuses. It never executes exploit code and always reports launch disabled / HEN inactive.
+- `chain/chain-block.test.js`: checks the three links remain blocked for the current 14.05 target and for a mismatched firmware.
+- `blockchain/audit-chain.js`: a local in-memory SHA-256 append-only event chain with integrity verification; it makes no network requests.
+- `blockchain/audit-chain.test.js` and README documentation.
+
+The release-gate workflow now runs both new test suites. The local audit chain is a tamper-evident project log prototype, not a decentralized blockchain or cryptocurrency, and it does not approve or validate exploit binaries. EVROSTAR remains research-only; no actual jailbreak chain or HEN payload has been added.
