@@ -97,3 +97,15 @@ The user confirmed the PS4 system-information screen shows:
 The exact CUH hardware model was not available in that menu and has not been identified. This does not block continued documentation or browser-level testing for the already confirmed PS4 Slim / 14.05 target. Do not request or publish the user's IP address, MAC address, serial number, or account information.
 
 The test plan records this distinction in `TEST-PLAN-PS4-SLIM-14.05.md`.
+
+## Browser API diagnostics expansion — 2026-12-25
+
+The PS4 browser diagnostic now additionally reports these API capabilities without executing any exploit or payload:
+- BigInt
+- FontFace API
+- document.fonts
+- Web Worker
+- DataView BigInt read/write methods
+- navigator.sendBeacon
+
+These checks were added because a newly reported 14.05 browser-chain candidate appears to rely on several of these browser APIs. The diagnostic also reports whether sendBeacon exists; it does not transmit any report. This is a capability check only and cannot prove that the exploit itself works.
