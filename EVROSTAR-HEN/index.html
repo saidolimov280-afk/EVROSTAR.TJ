@@ -121,6 +121,32 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
  });
 })();
 </script>
+
+<div class="box" id="henChoice">
+<h2>Выбор HEN для EVROSTAR 14.05</h2>
+<p>Выберите один из вариантов. Выбор сохраняется только на этой странице; оба варианта пока заблокированы, поскольку совместимая публичная цепочка эксплойта и загрузчика для 14.05 не подтверждена.</p>
+<label for="henType">Тип HEN</label>
+<select id="henType">
+<option value="goldhen">GoldHEN v2.4b19.x — payload-кандидат</option>
+<option value="exlihen">ExliHEN v2.4b19.3 — альтернативный кандидат</option>
+</select>
+<button id="henChoiceStart" type="button">START — ПРОВЕРИТЬ ВЫБРАННЫЙ HEN</button>
+<p id="henChoiceStatus" class="result" aria-live="polite">Выберите HEN и нажмите START для проверки статуса.</p>
+<p class="small">Выбор не запускает сторонний exploit, не скачивает payload и не изменяет системное ПО. Реальная активация остаётся отключённой до проверки исходников, разрешений и теста на консоли.</p>
+</div>
+<script>
+(function(){
+ var choice=document.getElementById('henType');
+ var start=document.getElementById('henChoiceStart');
+ var status=document.getElementById('henChoiceStatus');
+ if(!choice||!start||!status)return;
+ start.addEventListener('click',function(){
+  var name=choice.value==='goldhen'?'GoldHEN':'ExliHEN';
+  status.textContent=name+' интихоб шуд. START қабул шуд, аммо фаъолсозӣ манъ аст: занҷири пурраи иҷозатдодашуда ва санҷидашуда барои PS4 14.05 дастрас нест. HEN фаъол нашуд.';
+ });
+})();
+</script>
+
 <footer>EVROSTAR HEN · Неофициальный проект сообщества · Не связан с Sony</footer>
 
 <div class="box" id="integrityCheck">
