@@ -84,3 +84,16 @@ This is a serious research lead, but **not approved for EVROSTAR use**. The miss
 On the target PS4 Slim / system software 14.05, the user reported **“Доступен” (Available)** for all six read-only browser API checks: BigInt, FontFace API, document.fonts, Web Worker, DataView BigInt read/write methods, and navigator.sendBeacon.
 
 This improves the browser capability picture for static compatibility research, but does not prove that the reported candidate exploit works, that kernel privilege can be obtained, or that a HEN loader is compatible. No third-party host or payload was run. EVROSTAR remains **RESEARCH ONLY** and the launch control remains disabled.
+
+
+## Reconciliation of conflicting 14.05 jailbreak reports — 2026-12-25
+
+A fresh source check found that current community references conflict, so broad search snippets must not be treated as proof of a working public jailbreak:
+
+- ConsoleMods' detailed PS4 Exploit Chart explicitly lists **no public userland exploit and no public kernel exploit for 14.05** (page edited 2026-12-24): https://consolemods.org/wiki/PS4:Exploit_Chart
+- A separate ConsoleMods Getting Started page says 14.05 has an unstable WebKit implementation, but gives no implementation/source details on that line: https://consolemods.org/wiki/PS4:How_to_Hack_your_PS4
+- A 2026-12-22 report of GoldHEN v2.4b19.2 reproduces the developer warning: “No public jailbreak at the moment”; it describes GoldHEN payload-side firmware support, not a full exploit chain: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
+- A Reddit post dated 2026-12-24 claims a public WebKit jailbreak, but the linked host's source audit already found a missing requested font asset, automatic exploit execution, log transmission, no recognized license, and no established redistribution permission.
+- The separate iHaiDeeZ/1405KEX repository identifies itself as private responsible-disclosure material; it is root-only and explicitly excludes HEN/GoldHEN loading.
+
+**EVROSTAR conclusion:** no complete, public, permission-cleared, independently reproducible 14.05 userland + kernel + HEN-loader chain has been established for this project. The six user-confirmed browser APIs are capability checks only. Keep the launch control disabled; do not ask the user to run third-party hosts or payloads.
