@@ -64,3 +64,16 @@ Do not:
 - iHaiDeeZ disclosure README (status/scope only): https://github.com/iHaiDeeZ/1405KEX/blob/main/README.md
 - Secondary GoldHEN v2.4b19.2 report: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
 - Conflicting community guide: https://www.consolemodding.it/en/blogs/guide/ps5-ps4-jailbreak-firmware-list
+
+## New community host review — 2026-12-25
+
+A Reddit post dated 2026-12-24 links a claimed 14.05 WebKit jailbreak:
+- Community post: https://www.reddit.com/r/ps4homebrew/comments/1ysfe7j/ps4_1405_jailbreak_released/
+- Host: https://mansoor0x.github.io/exlpo/
+- Source: https://github.com/mansoor0x/exlpo
+
+The source was inspected statically through GitHub; it was not executed. The repository snapshot contains `index.html`, `goldhen.bin`, `netlify-hud.js`, and `rpc_worker.js`, but no `f.ttf` even though the page synchronously requests that file. The page auto-starts its exploit routine, hides its controls, and transmits run logs to a same-origin `/result` endpoint using `navigator.sendBeacon`. No README or recognized LICENSE file was found, and redistribution permission was not established.
+
+This is a serious research lead, but **not approved for EVROSTAR use**. The missing required asset, automatic privileged exploit execution, log transmission, absent license/permission, and lack of independently reproducible testing mean the user should not open this host on their PS4. This review does not prove the exploit is false or malicious; it means its completeness, safety, privacy, permissions, and reliability are not established.
+
+**Project status remains RESEARCH ONLY.** EVROSTAR launch remains disabled.
