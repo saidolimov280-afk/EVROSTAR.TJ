@@ -118,3 +118,8 @@ This is an integrity/configuration safeguard, not a cryptographic signature or p
 ## Additional WebKit candidate source audit — 2026-12-25
 
 A static inspection was made of `zecoxao/zecoxao.github.io`, path `exlpo/index.html` (blob SHA `ddf41c9b9174da702a6a89f3cb91318cb7db4a7b`). The page identifies itself as a PS4 14.05 WebKit page, carries a `© mansoor0x` footer, and requests a relative `f.ttf` asset. No README or LICENSE was found at the inspected `exlpo/` paths; provenance, complete dependencies, and redistribution permission are not established. Static inspection shows an exploitation routine, not a harmless diagnostic. It was not executed. EVROSTAR does not approve, copy, embed, or recommend running it. Detailed findings are recorded in `WEBKIT-CANDIDATE-AUDIT-14.05.md`. The manifest remains empty and launch remains disabled.
+
+
+## Additional browser capability diagnostics — 2026-12-25
+
+Both EVROSTAR pages now report four additional read-only browser capabilities: Fetch API, Web Crypto SHA-256, URL API, and TextDecoder. These checks help distinguish a missing manifest URL from a browser API limitation. They do not attempt exploitation or send diagnostic data.
