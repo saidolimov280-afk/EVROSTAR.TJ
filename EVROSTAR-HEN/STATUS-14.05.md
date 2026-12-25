@@ -344,3 +344,12 @@ This attempt progressed farther in the page's displayed stages than the prior sc
 Follow the host's instruction and restart the PS4 before any new run. Do not start another attempt in the current boot session. Do not infer that selecting the GoldHEN payload makes the exploit chain compatible or successful. Preserve the screenshot and error text for source-level diagnosis.
 
 **EVROSTAR remains RESEARCH ONLY.** No exploit or payload has been integrated. The manifest remains empty and `launch_allowed: false`.
+
+
+## Repeated user report: Exliation stops again at step 7 — 2026-12-25
+
+The user reports that after another attempt, the Exliation 14.05 flow again stopped at step 7 of 8 (Kernel patches). The prior photographed step-7 failure showed `TypeError: undefined is not an object (evaluating 'call.args')` and `WORKER-ERR` / `RUN-FAILED`. No new screenshot or fresh technical log accompanied this repeated report, so it is not yet confirmed that the exact same exception recurred.
+
+Interpretation: repeated failure at the same stage suggests a reproducible problem or incompatibility in the hosted kernel-patching/worker path, but the cause cannot be determined from the stage number alone. It does not prove that kernel patches were applied or that GoldHEN loaded. Stop repeated attempts for now; do not keep retrying the same page/flow. Request the latest full error panel/log if further diagnosis is needed.
+
+EVROSTAR remains research-only; no payload integrated; manifest empty; `launch_allowed: false`.
