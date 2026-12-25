@@ -1,0 +1,65 @@
+# EVROSTAR HEN — current status for PS4 14.05
+
+Last checked: 2026-12-25
+
+## Test console
+
+- Console family: PS4 Slim (user-confirmed)
+- Console name shown in System Information: `PS4-884` (a configurable name, not the factory CUH model)
+- System software: **14.05**
+- Exact CUH model: not identified; not required for the current browser-diagnostic work
+
+## Browser checks reported by the user
+
+| Check | User-reported result |
+|---|---|
+| Browser opens EVROSTAR page | Yes |
+| JavaScript | Works |
+| Canvas 2D | Works |
+| WebAssembly | Unavailable |
+| WebGL | Unavailable |
+| Cookies | Enabled |
+| Network / online | Yes |
+| Screen resolution | 1920 × 1080 |
+| On-page report display and selection | Works |
+| Copy report | Works |
+| TXT download on PS4 | Rejected by PS4 as unsupported |
+
+These are browser/UI observations only. They do not prove WebKit exploitation, kernel access, or HEN activation.
+
+## Research status
+
+- PS4 Developer Wiki lists a FontCascadeFonts WebKit issue affecting PS4 up to 14.05 and a ShiroKlein implementation marked as working on 14.05.
+- The same wiki lists a PF_ROUTE kernel information-leak path marked as working on 14.05.
+- The linked iHaiDeeZ/1405KEX material is explicitly private responsible-disclosure material. It must not be copied, mirrored, embedded, or redistributed without authorization.
+- MSG_PEEK is listed as patched on 14.05; a 14.04 implementation is not a 14.05 solution.
+- The official GoldHEN public GitHub Releases API currently returns v2.4b18 as its newest release entry, with its published firmware list ending at 11.00.
+- A secondary report describes a v2.4b19.2 14.05 hotfix but repeats the warning that there is no public jailbreak at that time. Conflicting community guides are not enough to establish a safe, attributable release.
+
+## Release decision
+
+<badge>Research only</badge>
+
+EVROSTAR does **not** currently provide a verified, permission-cleared, reproducible public exploit chain and HEN loader for PS4 Slim 14.05. The launch control must remain disabled.
+
+Do not:
+- Update or downgrade the console for this project.
+- Run payloads from unknown hosts.
+- Install unofficial packages as part of browser diagnostics.
+- Treat a webpage success message as proof that HEN is active.
+
+## Next gates
+
+1. Identify a public source repository with clear licensing or written redistribution permission.
+2. Verify the complete dependency list, immutable source revision, and payload provenance.
+3. Establish that the userland, kernel, and HEN-loader stages are mutually compatible with 14.05.
+4. Review the code and failure/recovery behavior before any real-console test.
+5. Require repeatable console-side evidence before enabling launch or claiming support.
+
+## References
+
+- PS4 Developer Wiki: https://www.psdevwiki.com/ps4/Vulnerabilities
+- Official GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
+- iHaiDeeZ disclosure README (status/scope only): https://github.com/iHaiDeeZ/1405KEX/blob/main/README.md
+- Secondary GoldHEN v2.4b19.2 report: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
+- Conflicting community guide: https://www.consolemodding.it/en/blogs/guide/ps5-ps4-jailbreak-firmware-list
