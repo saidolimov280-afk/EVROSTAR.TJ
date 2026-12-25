@@ -321,3 +321,26 @@ This is a user-reported failed attempt at the kernel-race stage. It is not evide
 Follow the page's instruction to restart the PS4 before any further attempt. Do not repeatedly retry in the same session, change firmware, or treat the WebKit progress indicator as proof that HEN is active. After reboot, first check the PS4 home screen/system state for an actual HEN/GoldHEN confirmation; if absent, record the next attempt's complete error output rather than claiming success.
 
 **EVROSTAR status remains RESEARCH ONLY.** Manifest remains empty and `launch_allowed: false`. This test did not activate HEN.
+
+
+## Second user-reported PS4 14.05 Exliation test — GoldHEN payload selection — 2026-12-25
+
+The user supplied a second photograph of the Exliation page, this time with the URL query selecting `hen=goldhen1405` and the page showing payload `goldhen_v2.4b19.3.bin`.
+
+Visible result:
+- `Run stopped — restart the console before another run`.
+- `Failed at step 7 of 8: Kernel patches`.
+- The progress row shows Firmware, WebKit UAF, Memory R/W, Worker rigs, Kernel race, and Kernel R/W marked complete; failure occurs at Kernel patches.
+- The error panel reports `TypeError: undefined is not an object (evaluating 'call.args')`, with stack references in the hosted page at `index.html:876:43`, `1129:32`, and `1106:63`.
+- The log shows `WORKER-ERR` followed by `RUN-FAILED`.
+- The page itself says the homebrew loader normally runs once per boot and instructs restarting the console before trying again.
+
+### Interpretation
+
+This attempt progressed farther in the page's displayed stages than the prior screenshot, but it still failed before successful completion. The JavaScript TypeError indicates an undefined value was accessed while evaluating `call.args` in the hosted page. The screenshot alone cannot establish whether the kernel patch was applied, whether any privileged state remains, or whether the GoldHEN payload was delivered. It is not evidence of HEN activation.
+
+### Safe action
+
+Follow the host's instruction and restart the PS4 before any new run. Do not start another attempt in the current boot session. Do not infer that selecting the GoldHEN payload makes the exploit chain compatible or successful. Preserve the screenshot and error text for source-level diagnosis.
+
+**EVROSTAR remains RESEARCH ONLY.** No exploit or payload has been integrated. The manifest remains empty and `launch_allowed: false`.
