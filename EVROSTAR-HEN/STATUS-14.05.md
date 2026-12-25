@@ -113,3 +113,8 @@ A practical implementation roadmap has been added: `IMPLEMENTATION-ROADMAP-14.05
 Added `manifest.json` with an explicit `research-only` status, `launch_allowed: false`, and an empty approved-artifact list. Both the project page and standalone page now fetch this manifest, compare its SHA-256 against a pinned digest, validate its schema and fail closed if the manifest is missing, changed, malformed, or lists unapproved artifacts.
 
 This is an integrity/configuration safeguard, not a cryptographic signature or proof of exploit safety. No exploit, kernel, or HEN payload is included or executed. The launch control remains disabled. The PS4 browser must be used to verify that its Fetch and Web Crypto implementations support this check.
+
+
+## Additional WebKit candidate source audit — 2026-12-25
+
+A static inspection was made of `zecoxao/zecoxao.github.io`, path `exlpo/index.html` (blob SHA `ddf41c9b9174da702a6a89f3cb91318cb7db4a7b`). The page identifies itself as a PS4 14.05 WebKit page, carries a `© mansoor0x` footer, and requests a relative `f.ttf` asset. No README or LICENSE was found at the inspected `exlpo/` paths; provenance, complete dependencies, and redistribution permission are not established. Static inspection shows an exploitation routine, not a harmless diagnostic. It was not executed. EVROSTAR does not approve, copy, embed, or recommend running it. Detailed findings are recorded in `WEBKIT-CANDIDATE-AUDIT-14.05.md`. The manifest remains empty and launch remains disabled.
