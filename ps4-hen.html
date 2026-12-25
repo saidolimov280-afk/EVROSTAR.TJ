@@ -49,16 +49,22 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <div class="box warning">
 <h2>2. Запуск HEN с PS4</h2>
 <strong>Сначала определяем совместимость по модели и версии прошивки. Эта страница пока не запускает exploit.</strong>
-<p>Для 14.05 найдены отдельные исследования WebKit и Kernel. Однако опубликованные материалы, которые удалось проверить, не дают готового разрешённого к включению EVROSTAR HEN: один из найденных репозиториев прямо указывает, что пакет предназначен для частного раскрытия, не содержит HEN/GoldHEN и запрещает распространение до согласования.</p>
+<p>Для 14.05 найдены отдельные исследования WebKit и Kernel, но это ещё не готовый HEN. Материал PF_ROUTE, на который ведёт исследовательская документация, помечен авторами как частное раскрытие и не разрешён к распространению. В официальном публичном GitHub Releases GoldHEN последняя запись — v2.4b18 с опубликованной поддержкой до 11.00; сообщения о v2.4b19.2 для 14.05 противоречивы и не подтверждают готовый публичный exploit-chain. Поэтому EVROSTAR не загружает и не запускает чужие файлы.</p>
 <p>Не обновляйте системное ПО ради HEN. Если запуск не удался или PS4 зависла, не повторяйте попытки бесконечно и не используйте файлы от другой прошивки.</p>
 </div>
 <div class="box">
-<h2>3. Статус совместимости</h2>
+<h2>3. Текущий тестовый аппарат</h2>
+<p><strong>PS4 Slim · PS4-884 · системное ПО 14.05</strong></p>
+<p>Браузер: JavaScript и Canvas 2D работают; WebAssembly и WebGL не обнаружены. Экран: 1920 × 1080. Проверка отчёта и копирование выполнены успешно.</p>
+<p class="small">Это результаты браузерной диагностики, а не доказательство запуска exploit, доступа Kernel или активации HEN. Точная заводская модель CUH пока неизвестна.</p>
+</div>
+<div class="box">
+<h2>4. Статус совместимости</h2>
 <p id="routeText">Выберите версию PS4 и нажмите «Проверить».</p>
 <a id="routeLink" class="launch" href="https://consolemods.org/wiki/PS4:Standard_Jailbreak" target="_blank" rel="noopener" style="display:none">ОТКРЫТЬ HEN ДЛЯ МОЕЙ ВЕРСИИ</a>
 <p class="small">Для всех версий запуск останется отключённым, пока не будут проверены исходный код, разрешение на распространение, совместимость и тесты на реальной консоли. Не обновляйте PS4 и не загружайте неизвестные payload-файлы.</p>
 </div>
-<div class="box" id="diagnostics"><h2>4. Диагностика браузера PS4</h2><p>Безопасная проверка браузера. Никаких exploit, kernel-команд или payload.</p><button id="diagBtn" type="button">ЗАПУСТИТЬ ДИАГНОСТИКУ</button><div id="diagResult" class="result" aria-live="polite"></div><button id="copyReport" type="button" disabled>КОПИРОВАТЬ ОТЧЁТ</button><button id="selectReport" type="button" disabled>ПОКАЗАТЬ И ВЫДЕЛИТЬ ОТЧЁТ</button><textarea id="reportText" rows="9" readonly aria-label="Полный диагностический отчёт" style="display:none;width:100%;margin-top:10px;padding:10px;border-radius:9px;background:#081321;color:#eaf3ff;border:1px solid #49627e;font:13px/1.45 monospace"></textarea><p class="small">Отчёт формируется на устройстве и ничего автоматически не отправляет. На PS4 сохранение TXT может не поддерживаться; полный текст можно показать, выделить и скопировать.</p></div>
+<div class="box" id="diagnostics"><h2>5. Диагностика браузера PS4</h2><p>Безопасная проверка браузера. Никаких exploit, kernel-команд или payload.</p><button id="diagBtn" type="button">ЗАПУСТИТЬ ДИАГНОСТИКУ</button><div id="diagResult" class="result" aria-live="polite"></div><button id="copyReport" type="button" disabled>КОПИРОВАТЬ ОТЧЁТ</button><button id="selectReport" type="button" disabled>ПОКАЗАТЬ И ВЫДЕЛИТЬ ОТЧЁТ</button><textarea id="reportText" rows="9" readonly aria-label="Полный диагностический отчёт" style="display:none;width:100%;margin-top:10px;padding:10px;border-radius:9px;background:#081321;color:#eaf3ff;border:1px solid #49627e;font:13px/1.45 monospace"></textarea><p class="small">Отчёт формируется на устройстве и ничего автоматически не отправляет. На PS4 сохранение TXT может не поддерживаться; полный текст можно показать, выделить и скопировать.</p></div>
 <div class="box links">
 <h2>Полезные ссылки</h2>
 <a href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">Официальные релизы GoldHEN</a>
