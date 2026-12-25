@@ -106,3 +106,10 @@ A later detailed review of the current PS4 Developer Wiki found that its Vulnera
 However, the PF_ROUTE implementation link resolves to iHaiDeeZ/1405KEX, whose README explicitly labels the package private responsible-disclosure and prohibits publication/redistribution pending vendor coordination. It also states that HEN/GoldHEN loading is out of scope and the HEN module is an inert stub. The public zecoxao source still requires fixed-revision, dependency, and license/permission review. GoldHEN payload compatibility does not supply the missing lawful loader chain.
 
 A practical implementation roadmap has been added: `IMPLEMENTATION-ROADMAP-14.05.md`. EVROSTAR can continue building its own front end, manifest, integrity checks, and fail-closed behavior now. Do not enable launch or claim HEN works until the complete, permission-cleared chain and loader are independently verified on hardware.
+
+
+## Fail-closed manifest and integrity check — 2026-12-25
+
+Added `manifest.json` with an explicit `research-only` status, `launch_allowed: false`, and an empty approved-artifact list. Both the project page and standalone page now fetch this manifest, compare its SHA-256 against a pinned digest, validate its schema and fail closed if the manifest is missing, changed, malformed, or lists unapproved artifacts.
+
+This is an integrity/configuration safeguard, not a cryptographic signature or proof of exploit safety. No exploit, kernel, or HEN payload is included or executed. The launch control remains disabled. The PS4 browser must be used to verify that its Fetch and Web Crypto implementations support this check.
