@@ -69,12 +69,20 @@ Never claim “HEN active” based only on a web page message. Require console-s
 
 **Status: test preparation only. No EVROSTAR HEN binary or confirmed installer is provided by this document.**
 
-
 ## User test environment confirmed (2026-12-25)
 
 The user confirmed directly:
 - Console: PS4 Slim
 - System Software: 14.05
-- Available for testing: yes
+- Browser opens the EVROSTAR HEN page.
+- The diagnostic action ran and displayed its result fields.
+- The copy action displayed “Копирование выполнена”.
+- Attempting to save the diagnostic TXT was rejected by the PS4 with “Эти данные не поддерживается системой PS4”.
 
-Next controlled step: gather browser/environment diagnostics only. Do not attempt kernel exploitation or payload loading until the public source audit, license review, and full-chain compatibility checks pass.
+Interpretation:
+- Browser diagnostics and clipboard copy are working at the UI level.
+- The TXT download/save path is not usable through this PS4 flow; this does not indicate an exploit failure.
+- No diagnostic values have been independently received or inspected, so individual browser capabilities must not be marked as passed.
+- Kernel privilege and GoldHEN payload loading remain **not tested**.
+
+Next safe step: use the on-screen diagnostic values to answer a few basic questions manually, or transfer the copied report through a supported text-entry route if available. Do not attempt kernel exploitation or payload loading until the public source audit, license review, and full-chain compatibility checks pass.
