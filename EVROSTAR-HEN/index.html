@@ -86,6 +86,41 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <p class="result">Итог: 0 из 3 этапов допущено к выпуску. Запуск заблокирован.</p>
 <p class="small">Статус изменится только после проверки исходников, лицензии, SHA-256 каждого артефакта и воспроизводимого теста на PS4. Отчёт браузера не считается доказательством привилегий.</p>
 </div>
+<div class="box" id="startPanel">
+<h2>10. EVROSTAR HEN — START</h2>
+<p>Нажмите START на контроллере, чтобы выполнить безопасную проверку готовности. Эта кнопка не запускает эксплойт и не загружает payload.</p>
+<button id="evrostarStart" type="button">START — ПРОВЕРИТЬ ГОТОВНОСТЬ</button>
+<div id="evrostarStartStatus" class="result" aria-live="polite">Ожидание нажатия START.</div>
+<p class="small">Запуск останется заблокированным, пока все три компонента WebKit, Kernel и HEN Loader не будут проверены, разрешены и протестированы на PS4 14.05.</p>
+</div>
+<script>
+(function(){
+ var button=document.getElementById('evrostarStart');
+ var status=document.getElementById('evrostarStartStatus');
+ if(!button||!status)return;
+ button.addEventListener('click',function(){
+  button.disabled=true;
+  status.textContent='Проверка модели, версии и статусов компонентов…';
+  var model=document.getElementById('model');
+  var firmware=document.getElementById('fw');
+  var selectedModel=model&&model.value||'';
+  var selectedFirmware=firmware&&firmware.value||'';
+  var target=selectedModel==='PS4 Slim'&&selectedFirmware==='14.05';
+  window.setTimeout(function(){
+   var blocked=document.getElementById('chainBlockStatus');
+   var chainText=blocked?blocked.textContent:'';
+   if(!target){
+    status.textContent='ПРОВЕРКА ОСТАНОВЛЕНА: выберите PS4 Slim и прошивку 14.05, затем нажмите «ПРОВЕРИТЬ ВЕРСИЮ».';
+   }else if(/0\/3|запуск закрыт|ЗАБЛОКИРОВАНО/i.test(chainText)){
+    status.textContent='ПРОВЕРКА ЗАВЕРШЕНА: PS4 Slim 14.05 выбрана. HEN НЕ ЗАПУЩЕН — нет проверенной полной цепочки WebKit → Kernel → HEN Loader. START не будет запускать непроверенный код.';
+   }else{
+    status.textContent='ЗАПУСК ЗАПРЕЩЁН: сначала требуется независимая проверка всех компонентов на PS4 14.05.';
+   }
+   button.disabled=false;
+  },250);
+ });
+})();
+</script>
 <footer>EVROSTAR HEN · Неофициальный проект сообщества · Не связан с Sony</footer>
 
 <div class="box" id="integrityCheck">
