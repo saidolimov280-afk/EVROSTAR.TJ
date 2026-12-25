@@ -171,3 +171,25 @@ This is consistent with the GoldHEN project's public issue discussion that GoldH
 Some community posts and commercial pages claim 14.05 support, but those claims conflict with the exploit chart and the previously audited candidate sources. A GoldHEN payload version number or compatibility claim does not prove a public exploit chain exists. No unverified host is approved for EVROSTAR.
 
 **Decision for EVROSTAR:** do not fabricate a working HEN or enable launch. The project has no verified, permission-cleared, public 14.05 userland + kernel chain. Keep `launch_allowed: false`, keep the artifact list empty, and do not ask the user to execute third-party exploit pages. The browser diagnostics and CI passing status only validate the web page and repository metadata.
+
+
+## Reconciliation after fresh PS4 Developer Wiki review — 2026-12-25
+
+A fresh review of the live PS4 Developer Wiki adds important nuance to earlier status notes:
+
+- The Wiki lists a WebKit `FontCascadeFonts` UAF implementation by ShiroKlein as working on PS4 14.05, with a separate shortened reimplementation by zecoxao also listed for 14.05.
+- The Wiki lists a PF_ROUTE routing-socket kernel implementation by ShiroKlein as working on PS4 14.05.
+- The linked `iHaiDeeZ/1405KEX` package remains explicitly marked private responsible-disclosure material. Its README documents root-only results and says HEN/GoldHEN loading is outside scope; it must not be copied, mirrored, or redistributed without permission.
+- ConsoleMods' current Exploit Chart still says no public userland or kernel exploit for 14.05. Thus public community references are inconsistent: the Developer Wiki records implementations, while the chart classifies the firmware as lacking a public complete jailbreak.
+
+References:
+- PS4 Developer Wiki, WebKit 14.05 entries: https://www.psdevwiki.com/ps4/Vulnerabilities (FontCascadeFonts section).
+- PS4 Developer Wiki, PF_ROUTE 14.05 entry: same page, Kernel section.
+- ConsoleMods Exploit Chart: https://consolemods.org/wiki/PS4:Exploit_Chart
+- Private disclosure package README: https://github.com/iHaiDeeZ/1405KEX
+
+EVROSTAR decision:
+- Do not claim that no technical 14.05 exploit leads exist; the Wiki lists both userland and kernel implementations.
+- Do not claim a public, permission-cleared, complete HEN chain exists either. The cited kernel package is private disclosure material, and its documented output is root-only rather than HEN.
+- Do not integrate or redistribute that private package. Do not run it on the user's console.
+- Keep the EVROSTAR manifest empty and `launch_allowed: false` until maintainers can use components with clear permission, complete dependencies, a verified loader, and reproducible hardware results.
