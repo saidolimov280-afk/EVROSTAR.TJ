@@ -1,0 +1,30 @@
+name: EVROSTAR HEN safe release gate
+
+on:
+  push:
+    paths:
+      - "EVROSTAR-HEN/**"
+      - "ps4-hen.html"
+      - ".github/workflows/evrostar-release-gate.yml"
+  pull_request:
+    paths:
+      - "EVROSTAR-HEN/**"
+      - "ps4-hen.html"
+      - ".github/workflows/evrostar-release-gate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-research-only-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify manifest and fail-closed pages
+        run: node EVROSTAR-HEN/tools/verify-release.mjs
