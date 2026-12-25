@@ -193,3 +193,15 @@ EVROSTAR decision:
 - Do not claim a public, permission-cleared, complete HEN chain exists either. The cited kernel package is private disclosure material, and its documented output is root-only rather than HEN.
 - Do not integrate or redistribute that private package. Do not run it on the user's console.
 - Keep the EVROSTAR manifest empty and `launch_allowed: false` until maintainers can use components with clear permission, complete dependencies, a verified loader, and reproducible hardware results.
+
+
+## Follow-up CI verification and source intake gate — 2026-12-25
+
+The latest push-triggered workflows for commit `61099e20d2b20eb14e88666c0c827c701c5c9848` were checked directly:
+
+- EVROSTAR HEN safe release gate: **success**. The job completed the manifest/fail-closed verifier and all four adapter/chain test suites (kernel, loader, WebKit, combined chain).
+- Repository Tests workflow: **success**. The headless-browser/app tests and Firestore security-rules tests both completed successfully.
+
+Added `SOURCE-INTAKE-CHECKLIST-14.05.md` and linked it from the implementation roadmap. It defines mandatory source permission, dependency, privacy, target compatibility, SHA-256, and hardware-evidence checks before any third-party artifact can be approved.
+
+These CI results validate repository tests and research-only release controls. They do not validate a PS4 exploit, kernel privilege, HEN payload, or activation on the console. The manifest remains empty; launch remains disabled.
