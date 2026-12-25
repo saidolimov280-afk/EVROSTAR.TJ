@@ -303,3 +303,19 @@ References:
 - Linked host (not recommended to run): https://mansoor0x.github.io/exlpo/
 - Source repository (review only): https://github.com/mansoor0x/exlpo
 - GoldHEN developer warning reproduced by contemporaneous report: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
+
+
+## Source reconciliation: 14.05 public jailbreak status (2026-12-25)
+
+The latest public references are inconsistent and must be interpreted by scope:
+
+1. ConsoleMods' detailed Exploit Chart, edited 2026-12-24, explicitly states that no public userland exploit and no public kernel exploit exist for 14.05. This is a direct contradiction to the search snippet from its separate Getting Started page, which says an unstable WebKit implementation is available but does not name a source or full chain. The chart's detailed per-stage entry is the more precise compatibility reference. URLs:
+   - https://consolemods.org/wiki/PS4:Exploit_Chart
+   - https://consolemods.org/wiki/PS4:How_to_Hack_your_PS4
+2. The 2026-12-22 GoldHEN v2.4b19.2 report lists 14.05 in the payload compatibility list, but also quotes the developer warning: “No public jailbreak at the moment.” GoldHEN payload compatibility is not equivalent to an available exploit chain. URL: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
+3. A Reddit post dated 2026-12-24 claims a public WebKit jailbreak. The linked mansoor0x/exlpo snapshot was statically reviewed and not run. It requests an absent f.ttf, auto-starts privileged exploit code, transmits logs to a same-origin endpoint, and has no recognized license/redistribution permission in the reviewed tree. Do not deploy or mirror it.
+4. The iHaiDeeZ/1405KEX disclosure package states that it is private responsible-disclosure material, root-only, and excludes HEN/GoldHEN loading. It is not an authorized public HEN chain.
+
+### Updated conclusion
+
+There are community claims and payload-side compatibility claims, but EVROSTAR has not established a complete, public, permission-cleared, independently reproducible userland + kernel + HEN-loader chain for 14.05. The user's six browser API checks being available does not validate any exploit stage. Keep the EVROSTAR launch control disabled and continue static source review only.
