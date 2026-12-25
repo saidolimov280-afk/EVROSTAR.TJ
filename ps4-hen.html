@@ -71,6 +71,15 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <a href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">Официальные релизы GoldHEN</a>
 <a href="https://github.com/saidolimov280-afk/EVROSTAR.TJ/tree/main/EVROSTAR-HEN" target="_blank" rel="noopener">Проект EVROSTAR HEN на GitHub</a>
 </div>
+<div class="box" id="chainStages">
+<h2>7. Сборка цепочки EVROSTAR</h2>
+<p>Контроль трёх независимых этапов. Пока это только проверка комплектации и статусов — никакой exploit-код не запускается.</p>
+<div class="box"><strong>Этап A — WebKit userland</strong><p>Нужен открытый исходный код с лицензией, всеми зависимостями и подтверждённой работой именно на 14.05.</p><p class="small">Статус: кандидат исследован частично · к сборке не допущен.</p></div>
+<div class="box"><strong>Этап B — Kernel privilege</strong><p>Нужна публичная и разрешённая к распространению реализация для 14.05, с описанием исправлений, восстановления после сбоя и проверяемым исходником.</p><p class="small">Статус: разрешённый компонент отсутствует. Частный PF_ROUTE материал не используется.</p></div>
+<div class="box"><strong>Этап C — HEN loader / payload</strong><p>Нужен загрузчик, совместимый с результатом этапов A и B, и официально подтверждённая сборка HEN для 14.05.</p><p class="small">Статус: совместимая полная связка не подтверждена.</p></div>
+<p class="result">Итог: 0 из 3 этапов допущено к выпуску. Запуск заблокирован.</p>
+<p class="small">Статус изменится только после проверки исходников, лицензии, SHA-256 каждого артефакта и воспроизводимого теста на PS4. Отчёт браузера не считается доказательством привилегий.</p>
+</div>
 <footer>EVROSTAR HEN · Неофициальный проект сообщества · Не связан с Sony</footer>
 
 <div class="box" id="integrityCheck">
