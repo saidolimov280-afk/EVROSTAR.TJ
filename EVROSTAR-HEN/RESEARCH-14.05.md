@@ -162,3 +162,31 @@ Sources:
 - GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
 
 **Current EVROSTAR status remains research-only. No exploit or payload has been run on the user's console.**
+
+
+## Update: full static inventory of zecoxao/exlpo (2026-12-25)
+
+The full recursive Git tree was checked. The `exlpo/` directory contains only `index.html`, `goldhen.bin`, `netlify-hud.js`, and `rpc_worker.js`. However, the page synchronously requests `f.ttf`, and no `f.ttf` exists anywhere in the checked repository tree. This is an unresolved asset dependency.
+
+The page also requests a binary GoldHEN payload and launches a worker; the worker contains memory/control-flow machinery. The page source hides its HEN button and payload selector with CSS. These observations are static only; no code or payload was executed.
+
+The repository tree contains no root or `exlpo/` LICENSE file, and repository metadata did not return a recognized license. Therefore the candidate is not permission-cleared for EVROSTAR reuse. Its binary provenance and compatibility also remain unverified.
+
+### New status
+
+The source is useful as a research reference but is **not a complete, verified, distributable EVROSTAR component**. Do not copy, mirror, embed, or run it. Before reconsideration, require a complete asset manifest (including the missing font), written permission/license, payload provenance and hashes, source review, and repeatable testing on PS4 Slim 14.05.
+
+## Update: current 14.05 vulnerability matrix cross-check (2026-12-25)
+
+The current PS4 Developer Wiki page explicitly lists:
+- FontCascadeFonts WebKit use-after-free as affecting PS4 up to 14.05 and marks the ShiroKlein implementation as working on 14.05.
+- PF_ROUTE routing-socket information leak as affecting PS4 up to 14.05 and marks the ShiroKlein implementation as working on 14.05.
+- MSG_PEEK kernel use-after-free as patched since 14.05; its 14.04 implementation must not be treated as a 14.05 kernel route.
+- BD-JB-14.00 as firmware up to 14.00 only; it is not a solution for the target firmware 14.05.
+
+This improves confidence that separate WebKit and kernel research leads exist for 14.05, but does not establish that EVROSTAR has permission to redistribute the code or that a complete HEN payload chain is validated. The target remains PS4 Slim 14.05, and the project remains research-only.
+
+Sources:
+- https://www.psdevwiki.com/ps4/Vulnerabilities
+- https://github.com/zecoxao/zecoxao.github.io/tree/main/exlpo
+- https://github.com/iHaiDeeZ/1405KEX
