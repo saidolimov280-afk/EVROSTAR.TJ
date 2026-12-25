@@ -32,13 +32,9 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <select id="model"><option value="">Выберите модель</option><option>PS4 Fat</option><option>PS4 Slim</option><option>PS4 Pro</option></select>
 <p class="muted">Выберите фактическую версию системного ПО PS4. Автоопределение через браузер ненадёжно.</p>
 <div id="detected" class="result">Проверка браузера…</div>
-<label for="fw">Версия системного ПО PS4 (9.00–14.05)</label>
+<label for="fw">Версия системного ПО PS4 (13.00–14.05)</label>
 <select id="fw">
 <option value="">Выберите версию вручную</option>
-<option>9.00</option><option>9.03</option><option>9.04</option><option>9.50</option><option>9.60</option>
-<option>10.00</option><option>10.01</option><option>10.50</option><option>10.70</option><option>10.71</option>
-<option>11.00</option><option>11.02</option><option>11.50</option><option>11.52</option>
-<option>12.00</option><option>12.02</option><option>12.50</option><option>12.52</option>
 <option>13.00</option><option>13.02</option><option>13.04</option><option>13.50</option><option>13.52</option>
 <option>14.00</option><option>14.02</option><option>14.04</option><option>14.05</option>
 </select>
@@ -207,7 +203,7 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
    var knownModels=['PS4 Fat','PS4 Slim','PS4 Pro'];
    var firmwareMatch=/^\d{1,2}\.\d{2}$/.test(v);
    var firmwareNumber=firmwareMatch?Number(v):NaN;
-   var valid=knownModels.indexOf(model)!==-1 && firmwareMatch && firmwareNumber>=9 && firmwareNumber<=14.05;
+   var valid=knownModels.indexOf(model)!==-1 && firmwareMatch && firmwareNumber>=13 && firmwareNumber<=14.05;
    var exactTarget=model==='PS4 Slim' && v==='14.05';
    var route=document.getElementById('routeLink');
    var routeText=document.getElementById('routeText');
