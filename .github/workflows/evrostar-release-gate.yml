@@ -32,3 +32,7 @@ jobs:
         run: node --test EVROSTAR-HEN/kernel/kernel-stage.test.js
       - name: Test loader-stage fail-closed adapter
         run: node --test EVROSTAR-HEN/loader/loader-stage.test.js
+      - name: Test WebKit-stage fail-closed adapter
+        run: node --test EVROSTAR-HEN/webkit/webkit-stage.test.js
+      - name: Test combined chain readiness
+        run: node --test EVROSTAR-HEN/chain/chain-readiness.test.js
