@@ -14,9 +14,10 @@ test("PS4 page keeps the launch path fail-closed", () => {
   const page = pages[0];
   assert.match(page, /launch_allowed/);
   assert.match(page, /launch_allowed!==false/);
-  assert.match(page, /внешний запуск временно отключён/i);
-  assert.match(page, /не запускает exploit/i);
+  assert.match(page, /запуск HEN остаётся заблокированным/i);
+  assert.match(page, /HEN ещё не фаъол нест|HEN ҳанӯз фаъол нест/i);
   assert.match(page, /0 из 3 этапов допущено/);
+  assert.match(page, /никаких exploit, kernel-команд или payload/i);
 });
 
 test("diagnostic controls and output fields remain present", () => {
