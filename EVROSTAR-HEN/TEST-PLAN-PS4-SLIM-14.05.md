@@ -83,12 +83,13 @@ The user confirmed directly:
 - JavaScript diagnostic result: “Работает”.
 - Canvas 2D diagnostic result: “Работает”.
 - Cookies diagnostic result: “Включены”.
+- Online/network status diagnostic result: “Да”.
 
 Interpretation:
 - Browser diagnostics and clipboard copy are working at the UI level.
 - The TXT download/save path is not usable through this PS4 flow; this does not indicate an exploit failure.
 - JavaScript and Canvas 2D are available in the browser according to the user's reported diagnostics.
-- Cookies are enabled according to the browser diagnostic.
+- Cookies are enabled and the browser reports online according to the user's diagnostic.
 - The reported WebGL and WebAssembly unavailable results are diagnostic observations from the user's browser, not proof that the PS4 hardware or firmware cannot support those features in every context.
 - No diagnostic values have been independently received or inspected, so individual browser capabilities must not be marked as passed beyond the user's reported observations.
 - Kernel privilege and GoldHEN payload loading remain **not tested**.
