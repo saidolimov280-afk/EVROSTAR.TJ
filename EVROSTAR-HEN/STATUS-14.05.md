@@ -123,3 +123,10 @@ A static inspection was made of `zecoxao/zecoxao.github.io`, path `exlpo/index.h
 ## Additional browser capability diagnostics — 2026-12-25
 
 Both EVROSTAR pages now report four additional read-only browser capabilities: Fetch API, Web Crypto SHA-256, URL API, and TextDecoder. These checks help distinguish a missing manifest URL from a browser API limitation. They do not attempt exploitation or send diagnostic data.
+
+
+## Physical PS4 browser retest: Fetch, Web Crypto, URL, TextDecoder — 2026-12-25
+
+A user-supplied photograph shows the diagnostic page displayed in the PS4 browser UI. It reports Fetch API, Web Crypto SHA-256, URL API, and TextDecoder as available. It also shows JavaScript working, BigInt/FontFace/document.fonts/Web Worker/DataView BigInt/sendBeacon available, WebAssembly unavailable, WebGL unavailable, screen 1920 × 1080, viewport 1540 × 754, cookies enabled, and online status.
+
+This verifies browser capability reporting on the target console, including the APIs needed by the current manifest check. It does not verify exploit execution, kernel access, payload loading, or HEN activation. The manifest remains an integrity/configuration safeguard only. EVROSTAR remains research-only; launch stays disabled.
