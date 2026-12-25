@@ -38,3 +38,29 @@ Before reconsidering this candidate, require:
 
 ## Status
 Candidate identified; partial static audit completed; not approved for integration; no exploit has been run on the user's PS4. This audit does not establish that EVROSTAR HEN is functional.
+
+
+## Follow-up static inventory (2026-12-25)
+
+The upstream directory was checked through the repository's recursive Git tree, not just the page source. The `exlpo/` directory contains exactly these four files:
+
+| File | Git blob SHA | Size |
+|---|---|---:|
+| `index.html` | `ddf41c9b9174da702a6a89f3cb91318cb7db4a7b` | 126,819 bytes |
+| `goldhen.bin` | `959451f0a2d482d00b2ca0790a549235ea7e57a7` | 326,584 bytes |
+| `netlify-hud.js` | `2b926a4a0b1c49432cd66b73ebbd25c68a93196b` | 36,372 bytes |
+| `rpc_worker.js` | `899c7aefe4ed215106147bee0201536553008d95` | 5,339 bytes |
+
+### Dependency and completeness findings
+
+- `index.html` synchronously requests `f.ttf` as a font asset.
+- The full recursive repository tree contains no file named `f.ttf`; the `exlpo/` directory listing also does not contain it. This is an unresolved required asset and means the checked-in directory is not a self-contained copy of all files requested by the page.
+- The page requests `goldhen.bin` and starts `rpc_worker.js`. These are executable exploit/payload components, not passive documentation.
+- The page's CSS explicitly hides the HEN button and payload selector in the inspected source. This is another reason not to assume the current checked-in page is a ready-to-run release.
+- The worker source contains memory access and control-flow machinery. It was inspected statically only; it was not run.
+- The repository metadata did not provide a recognized license, and no root or `exlpo/` LICENSE file was found in the recursive tree.
+- `netlify-hud.js` contains Netlify service links; its presence should be treated as an additional deployment dependency to review, not copied automatically.
+
+### Updated decision
+
+The candidate is **not approved for EVROSTAR integration**. The missing `f.ttf`, unverified binary provenance, absent recognized license, hidden launch UI, and lack of independent PS4 Slim 14.05 results all remain blockers. Do not mirror, embed, or execute it. Ask the upstream author for a complete asset manifest, licensing/permission, immutable release commit, and reproducible test evidence before reconsidering.
