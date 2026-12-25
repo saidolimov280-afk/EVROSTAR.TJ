@@ -48,15 +48,15 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 </div>
 <div class="box warning">
 <h2>2. Безопасность запуска</h2>
-<p><strong>Внешний запуск временно отключён.</strong> EVROSTAR пока не располагает полностью проверенной и разрешённой к распространению цепочкой WebKit → Kernel → HEN Loader для PS4 14.05.</p>
-<p class="small">Не запускайте сторонние exploit-страницы и неизвестные payload-файлы через эту страницу. Сначала должны быть проверены исходники, зависимости, разрешения и безопасность обработки ошибок.</p>
+<p><strong>Для PS4 14.05 готовый публичный exploit-кандидат EVROSTAR пока не одобрил.</strong> Не подключайте неизвестные host-сайты, payload-файлы или зеркала без проверки исходного кода, лицензии и контрольных сумм.</p>
+<p class="small">Ранее браузер PS4 завис на этапе настройки kernel, а HEN не появился. Не повторяйте тот же неудачный запуск. Не обновляйте системное ПО ради HEN.</p>
 </div>
 <div class="box warning">
-<h2>3. Запуск HEN с PS4</h2>
-<strong>Сначала определяем совместимость по модели и версии прошивки. Эта страница пока не запускает exploit.</strong>
-<p>Для 14.05 найдены отдельные исследования WebKit и Kernel, но это ещё не готовый HEN. Материал PF_ROUTE, на который ведёт исследовательская документация, помечен авторами как частное раскрытие и не разрешён к распространению. В официальном GitHub Releases последняя формальная запись — v2.4b18; разработчик GoldHEN отдельно упоминал v2.4b19 в обсуждении для прошивки 13.04, но это не подтверждает поддержку 14.05. Сообщение о v2.4b19.2 для 14.05 остаётся вторичным и само предупреждает об отсутствии публичного jailbreak. Поэтому EVROSTAR не загружает и не запускает чужие файлы.</p>
-<p><strong>Актуальная информация на 25.12.2026:</strong> внешний сайт Exliation заявляет поддержку PS4 14.05 и предлагает цепочку exile → kernel → ExliHEN v2.4b19.3 либо тестовый GoldHEN v2.4b19.3. По статистике самого сайта: 1699 успешных загрузок из 3326 завершённых запусков; 1627 неудач и 249 без результата. Это статистика владельца сайта, а не независимая гарантия. EVROSTAR не копирует и не размещает их exploit-файлы.</p>
-<p>Не обновляйте системное ПО ради HEN. Если запуск не удался или PS4 зависла, не повторяйте попытки бесконечно и не используйте файлы от другой прошивки.</p>
+<h2>3. EVROSTAR HEN — ҳолати таҳия</h2>
+<p><strong>Ҳадаф: сохтани HEN-и мустақили EVROSTAR барои PS4 Slim 14.05.</strong> Лоиҳа мустақил таҳия мешавад ва аз host-ҳои тарафи сеюм вобаста нест.</p>
+<p>Барои фаъолшавӣ занҷири пурраи WebKit → Kernel → EVROSTAR Loader ва санҷиши такроршаванда дар худи PS4 Slim 14.05 лозим аст.</p>
+<p><strong>Ҳолати ҳозира: ТАҲИЯ. HEN ҳанӯз фаъол нест.</strong> Қисмҳои интерфейс, ташхис ва Core мавҷуданд; занҷири мустақили иҷрошаванда ҳанӯз тасдиқ нашудааст.</p>
+<p class="small">Санҷиши пешина дар марҳилаи Kernel овезон шуда буд. Онро такрор накунед ва firmware-ро нав накунед. Пеш аз санҷиши воқеӣ бояд манбаъ, иҷозат, integrity ва роҳи барқарорсозӣ баррасӣ шаванд.</p>
 </div>
 <div class="box">
 <h2>3. Текущий тестовый аппарат</h2>
@@ -73,7 +73,6 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <div class="box" id="diagnostics"><h2>5. Диагностика браузера PS4</h2><p>Безопасная проверка браузера. Никаких exploit, kernel-команд или payload.</p><button id="diagBtn" type="button">ЗАПУСТИТЬ ДИАГНОСТИКУ</button><div id="diagResult" class="result" aria-live="polite"></div><button id="copyReport" type="button" disabled>КОПИРОВАТЬ ОТЧЁТ</button><button id="selectReport" type="button" disabled>ПОКАЗАТЬ И ВЫДЕЛИТЬ ОТЧЁТ</button><textarea id="reportText" rows="9" readonly aria-label="Полный диагностический отчёт" style="display:none;width:100%;margin-top:10px;padding:10px;border-radius:9px;background:#081321;color:#eaf3ff;border:1px solid #49627e;font:13px/1.45 monospace"></textarea><p class="small">Отчёт формируется на устройстве и ничего автоматически не отправляет. На PS4 сохранение TXT может не поддерживаться; полный текст можно показать, выделить и скопировать.</p></div>
 <div class="box links">
 <h2>Полезные ссылки</h2>
-<a href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">Официальные релизы GoldHEN</a>
 <a href="https://github.com/saidolimov280-afk/EVROSTAR.TJ/tree/main/EVROSTAR-HEN" target="_blank" rel="noopener">Проект EVROSTAR HEN на GitHub</a>
 <a href="https://github.com/saidolimov280-afk/EVROSTAR.TJ/blob/main/EVROSTAR-HEN/PS4-14.05-VALIDATION-PLAN.md" target="_blank" rel="noopener">План проверки PS4 14.05</a>
 </div>
@@ -86,6 +85,48 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <p class="result">Итог: 0 из 3 этапов допущено к выпуску. Запуск заблокирован.</p>
 <p class="small">Статус изменится только после проверки исходников, лицензии, SHA-256 каждого артефакта и воспроизводимого теста на PS4. Отчёт браузера не считается доказательством привилегий.</p>
 </div>
+<div class="box" id="startPanel">
+<h2>10. EVROSTAR HEN — START</h2>
+<p><strong>EVROSTAR HEN барои PS4 Slim 14.05 ҳанӯз фаъол нашудааст.</strong> Мо HEN-и мустақили EVROSTAR месозем; код ё payload-и дигар лоиҳаҳо ба номи EVROSTAR истифода намешавад.</p>
+<p class="small">Занҷири WebKit → Kernel → EVROSTAR Loader ҳанӯз сохта ва дар консоли воқеӣ тасдиқ нашудааст. Азбаски санҷиши пешина дар Kernel овезон шуд, онро такрор накунед. Firmware-ро нав накунед.</p>
+<a class="launch" href="EVROSTAR-INDEPENDENT-IMPLEMENTATION-PLAN.md" target="_blank" rel="noopener">НАҚШАИ МУСТАҚИЛИ EVROSTAR HEN</a>
+<hr style="border:0;border-top:1px solid #29415e;margin:16px 0">
+<p>Ниже — отдельная безопасная проверка профиля EVROSTAR. Она не запускает payload.</p>
+<button id="evrostarStart" type="button">ПРОВЕРИТЬ ГОТОВНОСТЬ EVROSTAR</button>
+<div id="evrostarStartStatus" class="result" aria-live="polite">Ожидание проверки.</div>
+</div>
+<script>
+(function(){
+ var button=document.getElementById('evrostarStart');
+ var status=document.getElementById('evrostarStartStatus');
+ if(!button||!status)return;
+ button.addEventListener('click',function(){
+  button.disabled=true;
+  status.textContent='Проверка модели, версии и статусов компонентов…';
+  var model=document.getElementById('model');
+  var firmware=document.getElementById('fw');
+  var selectedModel=model&&model.value||'';
+  var selectedFirmware=firmware&&firmware.value||'';
+  var target=selectedModel==='PS4 Slim'&&selectedFirmware==='14.05';
+  window.setTimeout(function(){
+   var blocked=document.getElementById('chainBlockStatus');
+   var chainText=blocked?blocked.textContent:'';
+   if(!target){
+    status.textContent='ПРОВЕРКА ОСТАНОВЛЕНА: выберите PS4 Slim и прошивку 14.05, затем нажмите «ПРОВЕРИТЬ ВЕРСИЮ».';
+   }else if(/0\/3|запуск закрыт|ЗАБЛОКИРОВАНО/i.test(chainText)){
+    status.textContent='ПРОВЕРКА ЗАВЕРШЕНА: PS4 Slim 14.05 выбрана. HEN НЕ ЗАПУЩЕН — нет проверенной полной цепочки WebKit → Kernel → HEN Loader. START не будет запускать непроверенный код.';
+   }else{
+    status.textContent='ЗАПУСК ЗАПРЕЩЁН: сначала требуется независимая проверка всех компонентов на PS4 14.05.';
+   }
+   button.disabled=false;
+  },250);
+ });
+})();
+</script>
+
+<div class="box" id="henChoice"><h2>EVROSTAR HEN — ягона ҳадафи лоиҳа</h2><p>Лоиҳа танҳо барои таҳияи HEN-и мустақили EVROSTAR идома меёбад.</p><p class="result">Ҳолат: ТАҲИЯ — фаъол нашудааст.</p><a href="EVROSTAR-INDEPENDENT-IMPLEMENTATION-PLAN.md">Нақшаи таҳияи EVROSTAR HEN</a></div>
+<div class="box warning" id="lastTestResult"><h2>Натиҷаи охирини санҷиш — PS4 Slim 14.05</h2><p>Санҷиши пешина то марҳилаи Setting up kernel расид, баъд браузер ҷавоб надод. HEN бор нашуд. Сабаби дақиқ ҳанӯз муайян нашудааст. Ин натиҷа сабт шудааст; кӯшиши нокомро такрор накунед.</p><a href="TEST-RESULT-PS4-SLIM-14.05-2026-12-25.md" target="_blank" rel="noopener">КУШОДАНИ ҲИСОБОТИ САНҶИШ</a></div>
+<div class="box" id="ps4TestGuide"><h2>Дастури санҷиши PS4 Slim 14.05</h2><p>Қадамҳои санҷиш ва ҷой барои сабти натиҷа дар консоли худатон.</p><a href="TESTING-PS4-14.05.md" target="_blank" rel="noopener">КУШОДАНИ ДАСТУРИ САНҶИШИ EVROSTAR 14.05</a></div>
 <footer>EVROSTAR HEN · Неофициальный проект сообщества · Не связан с Sony</footer>
 
 <div class="box" id="integrityCheck">
