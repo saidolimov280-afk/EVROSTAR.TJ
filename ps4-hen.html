@@ -163,23 +163,23 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
    if(!model){status.textContent='Сначала выберите модель PS4.';return;}
    if(!v){status.textContent='Сначала выберите версию прошивки.';return;}
    status.textContent='Проверка профиля…';
-   import('/EVROSTAR.TJ/EVROSTAR-HEN/tools/target-profile.js').then(function(mod){
-     const result=mod.inspectTargetProfile({consoleModel:model,firmware:v});
-     const route=document.getElementById('routeLink');
-     const routeText=document.getElementById('routeText');
-     route.style.display='none';
-     if(!result.valid){
-       status.textContent='Профиль не распознан. Проверьте модель и версию системы.';
-       routeText.textContent='Данные профиля неполные или имеют неподдерживаемый формат.';
-       return;
-     }
-     status.textContent=result.targetKey+' · '+(result.exactResearchTarget?'ЦЕЛЕВОЙ ПРОФИЛЬ · РЕЖИМ ИССЛЕДОВАНИЯ':'ПРОФИЛЬ ПРИНЯТ · ПРОВЕРКА СОВМЕСТИМОСТИ');
-     routeText.textContent=result.exactResearchTarget
-       ? 'PS4 Slim 14.05 распознана как целевой профиль. Запуск HEN остаётся заблокированным: полная цепочка не подтверждена.'
-       : 'Профиль распознан для дальнейшей проверки. Это не подтверждение jailbreak или HEN.';
-   }).catch(function(){
-     status.textContent='Не удалось загрузить модуль проверки. Запуск заблокирован.';
-   });
+   var knownModels=['PS4 Fat','PS4 Slim','PS4 Pro'];
+   var firmwareMatch=/^\d{1,2}\.\d{2}$/.test(v);
+   var firmwareNumber=firmwareMatch?Number(v):NaN;
+   var valid=knownModels.indexOf(model)!==-1 && firmwareMatch && firmwareNumber>=9 && firmwareNumber<=14.05;
+   var exactTarget=model==='PS4 Slim' && v==='14.05';
+   var route=document.getElementById('routeLink');
+   var routeText=document.getElementById('routeText');
+   route.style.display='none';
+   if(!valid){
+     status.textContent='Профиль не распознан. Проверьте модель и версию системы.';
+     routeText.textContent='Данные профиля неполные или имеют неподдерживаемый формат.';
+     return;
+   }
+   status.textContent=model+'@'+v+' · '+(exactTarget?'ЦЕЛЕВОЙ ПРОФИЛЬ · РЕЖИМ ИССЛЕДОВАНИЯ':'ПРОФИЛЬ ПРИНЯТ · ПРОВЕРКА СОВМЕСТИМОСТИ');
+   routeText.textContent=exactTarget
+     ? 'PS4 Slim 14.05 распознана как целевой профиль. Запуск HEN остаётся заблокированным: полная цепочка не подтверждена.'
+     : 'Профиль распознан для дальнейшей проверки. Это не подтверждение jailbreak или HEN.';
  });
 })();
 </script>
