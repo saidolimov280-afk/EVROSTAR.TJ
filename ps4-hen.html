@@ -90,7 +90,62 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <p class="small">Сейчас список разрешённых exploit/HEN-файлов пуст, поэтому запуск закрыт. Успешная проверка манифеста не означает, что HEN установлен или активирован.</p>
 </div>
 
+
+<div class="box" id="evrostarChainBlock">
+<h2>8. EVROSTAR Chain Block</h2>
+<p>Панель показывает состояние связей WebKit → Kernel → HEN Loader. Это проверка статусов, не запуск exploit.</p>
+<div class="box"><strong>WebKit</strong><p class="result">ЗАБЛОКИРОВАНО · разрешённый компонент не подключён</p></div>
+<div class="box"><strong>Kernel</strong><p class="result">ЗАБЛОКИРОВАНО · публичный разрешённый компонент не подключён</p></div>
+<div class="box"><strong>HEN Loader</strong><p class="result">ЗАБЛОКИРОВАНО · загрузчик для 14.05 не подтверждён</p></div>
+<p class="result" id="chainBlockStatus">ИТОГ: 0/3 этапов допущено · запуск закрыт · HEN не активирован</p>
+</div>
+<div class="box" id="auditBlockchain">
+<h2>9. EVROSTAR Audit Blockchain</h2>
+<p>Локальная цепочка контрольных записей SHA-256. Записи существуют только в памяти этой страницы и исчезнут после её перезагрузки. Никаких данных на сервер фиристода намешавад.</p>
+<button id="auditAdd" type="button">ДОБАВИТЬ ЗАПИСЬ О ПРОВЕРКЕ</button>
+<button id="auditVerify" type="button">ПРОВЕРИТЬ ЦЕПОЧКУ</button>
+<div id="auditStatus" class="result" aria-live="polite">Записей пока нет.</div>
+<textarea id="auditLog" rows="5" readonly aria-label="Audit blockchain log" style="width:100%;margin-top:10px;padding:10px;border-radius:9px;background:#081321;color:#eaf3ff;border:1px solid #49627e;font:13px/1.45 monospace"></textarea>
+</div>
 </main>
+
+<script>
+(function(){
+ var add=document.getElementById('auditAdd'),verify=document.getElementById('auditVerify');
+ var status=document.getElementById('auditStatus'),log=document.getElementById('auditLog');
+ if(!add||!verify||!status||!log)return;
+ var blocks=[],zero='0'.repeat(64);
+ function hex(buffer){return Array.prototype.map.call(new Uint8Array(buffer),function(b){return b.toString(16).padStart(2,'0');}).join('');}
+ function sha(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(hex);}
+ function render(){log.value=blocks.map(function(b){return '#'+b.index+' '+b.hash+'\n'+JSON.stringify(b.event);}).join('\n\n');}
+ add.addEventListener('click',function(){
+  if(!window.crypto||!crypto.subtle||typeof TextEncoder!=='function'){status.textContent='SHA-256 ё TextEncoder дастгирӣ намешавад.';return;}
+  add.disabled=true;
+  var event={type:'browser-diagnostic-record',firmware:document.getElementById('fw').value||'not-selected',time:new Date().toISOString(),henActive:false};
+  var previous=blocks.length?blocks[blocks.length-1].hash:zero;
+  var index=blocks.length;
+  sha([index,previous,JSON.stringify(event)].join('|')).then(function(hash){
+   blocks.push({index:index,previousHash:previous,event:event,hash:hash});
+   render();status.textContent='Сабт илова шуд. Шумораи сабтҳо: '+blocks.length+'. HEN фаъол нашудааст.';
+  }).catch(function(){status.textContent='Хатои сохтани hash.';}).then(function(){add.disabled=false;});
+ });
+ verify.addEventListener('click',function(){
+  if(!blocks.length){status.textContent='Занҷир холӣ аст.';return;}
+  var previous=zero,checks=Promise.resolve(true);
+  blocks.forEach(function(block,index){
+   checks=checks.then(function(ok){
+    if(!ok||block.index!==index||block.previousHash!==previous)return false;
+    return sha([index,previous,JSON.stringify(block.event)].join('|')).then(function(hash){
+     if(hash!==block.hash)return false;previous=block.hash;return true;
+    });
+   });
+  });
+  verify.disabled=true;
+  checks.then(function(ok){status.textContent=ok?'ЗАНҶИР ДУРУСТ АСТ · '+blocks.length+' сабт · танҳо санҷиши маҳаллӣ':'ХАТО: занҷир тағйир ёфтааст.';}).catch(function(){status.textContent='Хатои санҷиши занҷир.';}).then(function(){verify.disabled=false;});
+ });
+})();
+</script>
+
 <script>
 (function(){
  const fw=document.getElementById('fw'), detected=document.getElementById('detected'), status=document.getElementById('status');
