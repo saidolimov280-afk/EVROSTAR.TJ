@@ -101,3 +101,11 @@ Next safe step: continue with non-invasive browser checks and source/compatibili
 
 - PS4 browser diagnostic screen resolution: **1920 × 1080**.
 - This is consistent with a Full HD display mode; it is a browser/display diagnostic only and does not confirm exploit compatibility or HEN activation.
+
+
+## PS4-compatible report display test (2026-12-25)
+
+- User retested the updated page and confirmed: **the report display/selection feature worked**.
+- This confirms the on-page report fallback is usable on the user's PS4 browser.
+- Clipboard transfer of the full report has not yet been independently confirmed in this step.
+- This remains a browser UI test only; it does not test WebKit exploitation, kernel privilege, payload loading, or HEN activation.
