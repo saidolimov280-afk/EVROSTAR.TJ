@@ -249,3 +249,17 @@ Sources checked:
 - Official GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
 - Secondary v2.4b19.2 report: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
 - Conflicting community guide: https://www.consolemodding.it/en/blogs/guide/ps5-ps4-jailbreak-firmware-list
+
+## Correction / clarification: official GoldHEN maintainer reference to v2.4b19 (2026-12-25)
+
+A further check of the official GoldHEN GitHub issue tracker found that maintainer SiSTR0 publicly replied on 2026-12-20 to a **PS4 13.04** plugin-manager issue: “try new GoldHEN v2.4b19 with plugin manager integrated.” The issue was closed as completed on 2026-12-22.
+
+This means the formal public GitHub Releases page (whose latest release entry remains v2.4b18) is not the only public evidence that a v2.4b19 build exists. However, the maintainer's comment is in a 13.04 issue and does **not** establish 14.05 compatibility or provide a public 14.05 exploit chain.
+
+A separate secondary report claims a v2.4b19.2 hotfix adds 14.05 support, while reproducing the warning that there was no public jailbreak at that time. Treat that as a payload-side claim, not proof that the browser + kernel chain is publicly available.
+
+**Updated conclusion:** GoldHEN v2.4b19 appears to exist based on the maintainer's public comment, but no official public release asset or maintainer statement confirming a complete PS4 14.05 exploit chain was verified in this review. EVROSTAR remains research-only.
+
+Additional primary reference:
+- Official GoldHEN issue #464 (maintainer mentions v2.4b19 in a 13.04 context): https://github.com/GoldHEN/GoldHEN/issues/464
+- Official GoldHEN Releases page: https://github.com/GoldHEN/GoldHEN/releases
