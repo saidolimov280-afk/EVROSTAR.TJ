@@ -302,3 +302,22 @@ These validate the repository's safe-release configuration and automated tests o
 ### Decision
 
 The Exliation page is now a more substantial public 14.05 candidate than the earlier static snapshot suggested, but the code provenance, license/permission, and complete exploit/payload chain remain unaudited by EVROSTAR. The host-reported telemetry includes failures and unknown outcomes. Do not automatically launch privileged third-party code or mirror it into EVROSTAR. Keep the manifest empty and `launch_allowed: false` until the implementation and permissions can be reviewed and the exact 14.05 chain is reproducibly validated on hardware.
+
+
+## User-reported PS4 14.05 Exliation test — 2026-12-25
+
+The user supplied a photograph of the PS4 browser displaying the Exliation 14.05 loader page at `http://ps4.exliation.dev/fw1405/index.html?via=exile&hen=exlihen1405`. The visible result states:
+- `Run stopped — restart the console before another run`.
+- `Failed at step 5 of 8: Kernel race`.
+- `No result after 120 seconds. The exploit may have stalled; restart the console before trying again.`
+- The technical log repeatedly reports no new chain output while waiting in step 5 (Kernel race), followed by `RUN-FAILED`.
+
+### Interpretation
+
+This is a user-reported failed attempt at the kernel-race stage. It is not evidence of kernel privilege, payload delivery, or HEN activation. The photograph does not establish why the race failed; possible causes cannot be distinguished from this screenshot alone. No further attempt should be made in the same console session after the host's explicit instruction to restart.
+
+### Safe next action
+
+Follow the page's instruction to restart the PS4 before any further attempt. Do not repeatedly retry in the same session, change firmware, or treat the WebKit progress indicator as proof that HEN is active. After reboot, first check the PS4 home screen/system state for an actual HEN/GoldHEN confirmation; if absent, record the next attempt's complete error output rather than claiming success.
+
+**EVROSTAR status remains RESEARCH ONLY.** Manifest remains empty and `launch_allowed: false`. This test did not activate HEN.
