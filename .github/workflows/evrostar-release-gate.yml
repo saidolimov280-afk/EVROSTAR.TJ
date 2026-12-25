@@ -36,3 +36,7 @@ jobs:
         run: node --test EVROSTAR-HEN/webkit/webkit-stage.test.js
       - name: Test combined chain readiness
         run: node --test EVROSTAR-HEN/chain/chain-readiness.test.js
+      - name: Test EVROSTAR chain block
+        run: node --test EVROSTAR-HEN/chain/chain-block.test.js
+      - name: Test local audit blockchain
+        run: node --test EVROSTAR-HEN/blockchain/audit-chain.test.js
