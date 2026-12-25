@@ -77,3 +77,8 @@ Never tell the user to open the unreviewed mansoor0x host or to run private disc
 ## EVROSTAR kernel adapter scaffold — 2026-12-25
 
 Added `kernel/kernel-stage.js` as a fail-closed interface boundary and `kernel/kernel-stage.test.js` to verify target mismatch, rejection of unreviewed providers, and the absence of any privileged/activated success state. This adapter contains no exploit primitive and performs no kernel operation. The CI workflow now runs these tests. A genuine kernel implementation remains blocked on a public, permission-cleared, independently reviewed 14.05 source and reproducible hardware evidence.
+
+
+## Loader-stage adapter scaffold — 2026-12-25
+
+Added `loader/loader-stage.js` and tests. The adapter rejects mismatched targets and unapproved artifacts, reports `not-integrated` when no approved loader exists, and deliberately cannot report HEN as active. CI now runs the loader tests alongside the kernel adapter tests. This is interface/test scaffolding only; no GoldHEN binary or loader code is included.
