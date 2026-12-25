@@ -167,7 +167,21 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
  function fail(message){output.textContent='ОТКЛОНЕНО: '+message;output.style.color='#ffb6a8';}
  function hex(buffer){return Array.prototype.map.call(new Uint8Array(buffer),function(b){return b.toString(16).padStart(2,'0');}).join('');}
  if(!window.crypto||!crypto.subtle||!window.fetch){fail('браузер не поддерживает безопасную проверку SHA-256 или Fetch.');return;}
- fetch(new URL('manifest.json',window.location.href).toString(),{cache:'no-store'}).then(function(response){
+ (function(){
+  var urls=[
+   new URL('manifest.json',window.location.href).toString(),
+   new URL('/EVROSTAR.TJ/EVROSTAR-HEN/manifest.json',window.location.origin).toString(),
+   new URL('/EVROSTAR.TJ/manifest.json',window.location.origin).toString()
+  ];
+  function attempt(index){
+   if(index>=urls.length) return Promise.reject(new Error('манифест не найден по проверенным адресам (HTTP 404).'));
+   return fetch(urls[index],{cache:'no-store'}).then(function(response){
+    if(response.ok)return response.arrayBuffer();
+    return attempt(index+1);
+   }).catch(function(){return attempt(index+1);});
+  }
+  return attempt(0);
+ })().then(function(response){
   if(!response.ok)throw new Error('манифест не найден (HTTP '+response.status+').');
   return response.arrayBuffer();
  }).then(function(bytes){
