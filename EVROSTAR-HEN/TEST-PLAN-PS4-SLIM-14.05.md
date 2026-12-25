@@ -109,3 +109,10 @@ Next safe step: continue with non-invasive browser checks and source/compatibili
 - This confirms the on-page report fallback is usable on the user's PS4 browser.
 - Clipboard transfer of the full report has not yet been independently confirmed in this step.
 - This remains a browser UI test only; it does not test WebKit exploitation, kernel privilege, payload loading, or HEN activation.
+
+
+## Clipboard copy retest (2026-12-25)
+
+- User confirmed that copying the displayed diagnostic report from the updated PS4 browser page worked.
+- The browser report display and user-confirmed copy workflow are now recorded as successful UI checks.
+- These checks do not establish exploit execution, kernel privilege, payload loading, or HEN activation.
