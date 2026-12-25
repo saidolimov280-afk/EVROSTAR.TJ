@@ -36,5 +36,5 @@ test("all inline JavaScript parses without executing browser actions", () => {
 });
 
 test("PS4 browser page does not use dynamic import", () => {
-  assert.doesNotMatch(pages[0], /\\bimport\\s*\\(/);
+  assert.doesNotMatch(pages[0], /\bimport\s*\(/);
 });
