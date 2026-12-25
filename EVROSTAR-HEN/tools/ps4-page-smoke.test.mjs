@@ -28,7 +28,7 @@ test("diagnostic controls and output fields remain present", () => {
 });
 
 test("all inline JavaScript parses without executing browser actions", () => {
-  const scripts = [...pages[0].matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...pages[0].matchAll(/<script>([\s\S]*?)<\/script>/gi)];
   assert.ok(scripts.length > 0, "no inline scripts found");
   scripts.forEach((match, index) => {
     assert.doesNotThrow(() => new vm.Script(match[1], { filename: "inline-script-" + index + ".js" }));
