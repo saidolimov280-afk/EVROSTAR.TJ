@@ -1,0 +1,38 @@
+{
+  "schema": "evrostar-hen-candidate-registry/v1",
+  "project": "EVROSTAR HEN",
+  "target": {
+    "console": "PS4 Slim",
+    "firmware": "14.05"
+  },
+  "policy": {
+    "research_only": true,
+    "execute_candidate": false,
+    "copy_or_bundle_unverified_payloads": false,
+    "launch_allowed": false
+  },
+  "candidates": [
+    {
+      "id": "x-f1reball-ps4-jb-14.05",
+      "repository": "https://github.com/X-F1REBALL-X/ps4-jb",
+      "pinned_revision": "e915ba6cf3de1d0d8a9713b8817471a61e7a8512",
+      "claimed_firmware_support": "9.00-14.05",
+      "claimed_goldhen_version_for_14.05": "v2.4b19.3",
+      "audit_status": "static-review-only",
+      "findings": {
+        "auto_start_behavior_observed": true,
+        "diagnostic_telemetry_helper_observed": true,
+        "telemetry_endpoint": "same-origin /t",
+        "14.05_quiet_flag_verified": false,
+        "binary_and_font_provenance_verified": false,
+        "sha256_hashes_independently_verified": false,
+        "commit_signature_verified": false,
+        "ps4_slim_14.05_console_tested_by_evrostar": false,
+        "complete_public_kernel_and_loader_chain_verified": false
+      },
+      "decision": "Do not execute, mirror, bundle, or add candidate binaries to the release manifest until provenance, licensing, hashes, telemetry behavior, dependencies, and console testing are independently verified.",
+      "release_manifest_eligible": false,
+      "source_audit": "X-F1REBALL-AUDIT-14.05-2026-12-25.md"
+    }
+  ]
+}
