@@ -155,3 +155,19 @@ The first push-triggered run of `EVROSTAR HEN safe release gate` completed succe
 - Steps completed successfully: checkout, Node.js setup, and `node EVROSTAR-HEN/tools/verify-release.mjs`.
 
 This confirms the repository metadata checks pass: manifest digest/schema, disabled launch policy, empty artifact list, and synchronized browser pages. It does not test or activate a PS4 exploit, kernel stage, HEN loader, or payload.
+
+
+## Fresh public-chain status check — 2026-12-25
+
+A fresh review of the current ConsoleMods PS4 Exploit Chart shows its 14.05 row explicitly states:
+- No public userland exploit exists for the recent/latest firmware.
+- No public kernel exploit exists for 14.05.
+- The recommendation is to wait rather than run an incomplete chain.
+
+Reference: https://consolemods.org/wiki/PS4:Exploit_Chart (14.05 row; page states last edited 2026-12-24).
+
+This is consistent with the GoldHEN project's public issue discussion that GoldHEN requires a public userland + kernel exploit chain; GoldHEN itself is a payload/HEN layer, not the exploit chain. Reference: https://github.com/GoldHEN/GoldHEN/issues/461.
+
+Some community posts and commercial pages claim 14.05 support, but those claims conflict with the exploit chart and the previously audited candidate sources. A GoldHEN payload version number or compatibility claim does not prove a public exploit chain exists. No unverified host is approved for EVROSTAR.
+
+**Decision for EVROSTAR:** do not fabricate a working HEN or enable launch. The project has no verified, permission-cleared, public 14.05 userland + kernel chain. Keep `launch_allowed: false`, keep the artifact list empty, and do not ask the user to execute third-party exploit pages. The browser diagnostics and CI passing status only validate the web page and repository metadata.
