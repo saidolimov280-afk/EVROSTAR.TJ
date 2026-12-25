@@ -36,3 +36,37 @@ Do not run unknown binaries or payloads from unverified hosts. Do not update or 
 ## Status
 
 **Research only. No verified EVROSTAR exploit chain for PS4 14.05 yet.**
+
+
+## Update: source audit (2026-12-25)
+
+### Newly found 14.05 leads
+
+- PS4 Dev Wiki now lists a WebKit use-after-free affecting PS4 14.05 and identifies a ShiroKlein implementation. It also lists a separate PF_ROUTE kernel information-leak / exploit implementation for 14.05. These are research leads, not proof that EVROSTAR has a working HEN.
+- The wiki's implementation links point to public GitHub material, but every source must be checked for licensing, scope, firmware offsets, and reproducibility before reuse.
+- A separate repository, `iHaiDeeZ/1405KEX`, describes a 14.05 WebKit-to-kernel-root chain. Its README explicitly labels the package private responsible-disclosure material, says not to publish or redistribute before coordination, and says HEN/GoldHEN loading is out of scope: its HEN shellcode is an inert stub. EVROSTAR will not copy or redistribute that package.
+- The GoldHEN release note mentioning 14.05 is not sufficient evidence that a compatible public loader chain is ready.
+
+### EVROSTAR changes made
+
+- The 14.05 page no longer forwards users to the unverified third-party host.
+- The 14.05 launch action is disabled until a compatible, permission-cleared chain and HEN loader are verified.
+- The page now distinguishes research status from an actual HEN-active state.
+
+### Decision / next gate
+
+**Current status: research leads exist, but EVROSTAR HEN is not yet integrated or validated on a PS4 Pro.**
+
+Next work:
+1. Audit only publicly distributable WebKit and PF_ROUTE source repositories; record exact commit IDs and licenses.
+2. Confirm whether the public pieces form a compatible chain on firmware 14.05, without using private-disclosure material.
+3. Check GoldHEN's official 14.05 payload compatibility separately from the exploit chain.
+4. Prepare a harmless browser/environment diagnostic and test procedure for the user's PS4 Pro.
+5. Only enable a launch control after code review, repeatable test evidence, and explicit permission to redistribute all incorporated components.
+
+### Sources
+
+- PS4 Dev Wiki, Vulnerabilities: https://www.psdevwiki.com/ps4/Vulnerabilities
+- PS4 Dev Wiki, WebKit bugs: https://www.psdevwiki.com/ps4/WebKit_Bugs
+- 1405KEX disclosure README (reviewed for scope only; do not redistribute): https://github.com/iHaiDeeZ/1405KEX
+- GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
