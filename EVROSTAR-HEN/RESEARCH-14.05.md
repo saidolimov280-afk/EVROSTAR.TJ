@@ -136,3 +136,29 @@ The inspected zecoxao page is a substantial 14.05 exploit implementation and con
 - [ ] Test first on the user's PS4 Slim 14.05 and record exact results; do not claim Fat/Pro support until separately verified.
 
 **Status remains: candidate implementation found; EVROSTAR integration and real-console HEN activation are not yet verified.**
+
+
+## Update: refreshed WebKit + kernel references (2026-12-25)
+
+A refreshed review of the PS4 Developer Wiki now explicitly lists:
+
+- CSSSegmentedFontFace::fontRanges() WebKit UAF: a shortened PS4 14.05 reimplementation by zecoxao, marked as working on PS4 14.05.
+- FontCascadeFonts WebKit UAF: a ShiroKlein implementation, marked as working on PS4 14.05.
+- PF_ROUTE routing-socket information-leak/kernel path: a ShiroKlein implementation, marked as working on PS4 14.05.
+- MSG_PEEK kernel UAF: marked as patched on PS4 14.05, so the 14.04 chain is not a 14.05 solution.
+
+The FontCascadeFonts and PF_ROUTE implementation links lead to iHaiDeeZ/1405KEX. Its README identifies the package as private responsible-disclosure material and says not to publish or redistribute before coordination. It also describes its package as root-only and says HEN/GoldHEN loading is out of scope. Therefore, the wiki's technical status does not grant EVROSTAR permission to copy or distribute that package.
+
+The CSSSegmentedFontFace shortened reimplementation is linked from zecoxao/zecoxao.github.io. Its repository has no recognized license in the repository metadata; EVROSTAR must not mirror or rehost it unless permission/licensing is clarified.
+
+### Revised technical assessment
+
+There are now credible, separately documented 14.05 WebKit and kernel research leads. However, the sources do not yet give EVROSTAR a permission-cleared, independently reviewed, reproducible implementation that can be integrated and distributed. The full chain and GoldHEN loader must still be validated as distinct stages.
+
+Sources:
+- PS4 Developer Wiki, vulnerabilities: https://www.psdevwiki.com/ps4/Vulnerabilities
+- zecoxao WebKit implementation repository: https://github.com/zecoxao/zecoxao.github.io
+- iHaiDeeZ 14.05 disclosure README: https://github.com/iHaiDeeZ/1405KEX/blob/main/README.md
+- GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
+
+**Current EVROSTAR status remains research-only. No exploit or payload has been run on the user's console.**
