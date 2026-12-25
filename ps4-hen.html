@@ -181,10 +181,7 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
    }).catch(function(){return attempt(index+1);});
   }
   return attempt(0);
- })().then(function(response){
-  if(!response.ok)throw new Error('манифест не найден (HTTP '+response.status+').');
-  return response.arrayBuffer();
- }).then(function(bytes){
+ })().then(function(bytes){
   return crypto.subtle.digest('SHA-256',bytes).then(function(digest){
    if(hex(digest)!==expected)throw new Error('SHA-256 не совпадает с закреплённой суммой.');
    var data=JSON.parse(new TextDecoder('utf-8').decode(bytes));
