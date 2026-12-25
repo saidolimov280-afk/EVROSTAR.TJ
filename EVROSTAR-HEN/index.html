@@ -167,7 +167,7 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
  function fail(message){output.textContent='ОТКЛОНЕНО: '+message;output.style.color='#ffb6a8';}
  function hex(buffer){return Array.prototype.map.call(new Uint8Array(buffer),function(b){return b.toString(16).padStart(2,'0');}).join('');}
  if(!window.crypto||!crypto.subtle||!window.fetch){fail('браузер не поддерживает безопасную проверку SHA-256 или Fetch.');return;}
- fetch('/EVROSTAR.TJ/EVROSTAR-HEN/manifest.json',{cache:'no-store'}).then(function(response){
+ fetch(new URL('manifest.json',window.location.href).toString(),{cache:'no-store'}).then(function(response){
   if(!response.ok)throw new Error('манифест не найден (HTTP '+response.status+').');
   return response.arrayBuffer();
  }).then(function(bytes){
