@@ -50,3 +50,10 @@ For every supported firmware path:
 - Never publish private-disclosure exploit material or code without redistribution permission.
 
 **Current release status: no firmware/model combination is marked as a verified EVROSTAR HEN release.**
+
+
+## Research update — 2026-12-25
+
+For 14.05, public documentation now lists a WebKit userland implementation reported working on 14.05. The separately listed PF_ROUTE kernel implementation points to a private responsible-disclosure repository whose README prohibits redistribution before coordination. A separate 14.04 MSG_PEEK chain is marked patched on 14.05. Therefore 14.05 is still **not an EVROSTAR-supported HEN release**.
+
+The project targets Fat, Slim, and Pro, but no all-model claim is made until each relevant firmware chain and hardware behavior is tested. The user's PS4 Slim 14.05 has only passed page loading and harmless browser diagnostics.
