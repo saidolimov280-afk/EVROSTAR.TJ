@@ -279,3 +279,26 @@ References:
 
 Exliation is a concrete new research lead, not yet an approved EVROSTAR dependency. Do not copy its code, rehost its payloads, or claim its run counters prove success. Because its page executes privileged exploit code and the complete source, license, and payload provenance are not independently available in this review, EVROSTAR will not automatically launch it on the user's console. The EVROSTAR manifest remains empty and `launch_allowed: false` pending source/permission review and reproducible console-side evidence.
 
+
+
+## Exliation live recheck and CI confirmation — 2026-12-25
+
+A fresh live fetch of https://ps4.exliation.dev/ now shows the page advertising PS4 14.05 support and the following path: browser-based "exile" entry, kernel stage, then ExliHEN v2.4b19.3 by default or official GoldHEN v2.4b19.3 as a stock-payload test. The page describes automatic retries (up to five attempts) for 14.05 and says only one page should run at a time.
+
+The same live page reports 1,699 of 3,326 finished runs loaded (3,575 total runs; 1,627 failed; 249 no result) and its recent-run table includes 14.05 attempts with "No result" and failures before the kernel stage. These are host-reported aggregate community telemetry, not independently verified success rates or proof that this user's console will work. The host does not expose a linked source repository or clear redistribution license in the inspected page. EVROSTAR has not executed or audited its exploit code or payloads.
+
+References:
+- Live host and current instructions/telemetry: https://ps4.exliation.dev/
+- Alternate indexed view: https://ps4.exliation.dev/?view=ps4
+
+### CI confirmation for the latest recorded commit
+
+GitHub Actions for commit `0fdd86d158360ec5c90739c37615c1210adeb0f3` were checked directly:
+- EVROSTAR HEN safe release gate, run #45: **success**.
+- Repository Tests, run #290: **success**.
+
+These validate the repository's safe-release configuration and automated tests only. They do not run an exploit on a PS4 or prove kernel/HEN activation.
+
+### Decision
+
+The Exliation page is now a more substantial public 14.05 candidate than the earlier static snapshot suggested, but the code provenance, license/permission, and complete exploit/payload chain remain unaudited by EVROSTAR. The host-reported telemetry includes failures and unknown outcomes. Do not automatically launch privileged third-party code or mirror it into EVROSTAR. Keep the manifest empty and `launch_allowed: false` until the implementation and permissions can be reviewed and the exact 14.05 chain is reproducibly validated on hardware.
