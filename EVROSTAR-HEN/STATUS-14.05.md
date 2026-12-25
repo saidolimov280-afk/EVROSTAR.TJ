@@ -97,3 +97,12 @@ A fresh source check found that current community references conflict, so broad 
 - The separate iHaiDeeZ/1405KEX repository identifies itself as private responsible-disclosure material; it is root-only and explicitly excludes HEN/GoldHEN loading.
 
 **EVROSTAR conclusion:** no complete, public, permission-cleared, independently reproducible 14.05 userland + kernel + HEN-loader chain has been established for this project. The six user-confirmed browser APIs are capability checks only. Keep the launch control disabled; do not ask the user to run third-party hosts or payloads.
+
+
+## Technical-source correction and implementation roadmap — 2026-12-25
+
+A later detailed review of the current PS4 Developer Wiki found that its Vulnerabilities page lists a WebKit UAF implementation for PS4 14.05 (ShiroKlein; a shortened reimplementation is linked to zecoxao) and a PF_ROUTE kernel information-leak implementation marked working on 14.05. This corrects the earlier broad statement that no userland candidate was listed.
+
+However, the PF_ROUTE implementation link resolves to iHaiDeeZ/1405KEX, whose README explicitly labels the package private responsible-disclosure and prohibits publication/redistribution pending vendor coordination. It also states that HEN/GoldHEN loading is out of scope and the HEN module is an inert stub. The public zecoxao source still requires fixed-revision, dependency, and license/permission review. GoldHEN payload compatibility does not supply the missing lawful loader chain.
+
+A practical implementation roadmap has been added: `IMPLEMENTATION-ROADMAP-14.05.md`. EVROSTAR can continue building its own front end, manifest, integrity checks, and fail-closed behavior now. Do not enable launch or claim HEN works until the complete, permission-cleared chain and loader are independently verified on hardware.
