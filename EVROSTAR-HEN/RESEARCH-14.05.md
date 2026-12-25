@@ -263,3 +263,43 @@ A separate secondary report claims a v2.4b19.2 hotfix adds 14.05 support, while 
 Additional primary reference:
 - Official GoldHEN issue #464 (maintainer mentions v2.4b19 in a 13.04 context): https://github.com/GoldHEN/GoldHEN/issues/464
 - Official GoldHEN Releases page: https://github.com/GoldHEN/GoldHEN/releases
+
+## New community claim reviewed: mansoor0x/exlpo (2026-12-25)
+
+A Reddit post dated 2026-12-24 claims a public PS4 14.05 WebKit jailbreak and links to:
+- Host: https://mansoor0x.github.io/exlpo/
+- Source repository: https://github.com/mansoor0x/exlpo
+
+The linked page is real and displays a PS4 14.05 root/GoldHEN loader interface. Static source inspection was performed through GitHub only; the page was **not opened on a PS4 and no code was executed**.
+
+### Repository manifest and review observations
+
+The repository tree at the reviewed revision contains only:
+- `index.html` (126,819 bytes; blob `ddf41c9b9174da702a6a89f3cb91318cb7db4a7b`)
+- `goldhen.bin` (326,584 bytes; blob `959451f0a2d482d00b2ca0790a549235ea7e57a7`)
+- `netlify-hud.js` (36,372 bytes; blob `2b926a4a0b1c49432cd66b73ebbd25c68a93196b`)
+- `rpc_worker.js` (5,339 bytes; blob `899c7aefe4ed215106147bee0201536553008d95`)
+
+Important findings:
+1. `index.html` synchronously requests `f.ttf`, but `f.ttf` is absent from the complete repository tree. The page therefore has an unresolved required asset in the reviewed source snapshot.
+2. The page automatically starts its exploit routine after load; its controls are hidden by CSS.
+3. The page sends its run log to a same-origin `/result` endpoint using `navigator.sendBeacon`. This means diagnostic/exploit log content is transmitted to the host.
+4. The source contains an automatic kernel/root chain and a GoldHEN binary loader. This is not a passive browser diagnostic page.
+5. No README or recognized LICENSE file is present in the repository metadata/tree. No redistribution permission was established.
+6. The repository is newly created (2026-12-24) and has little public history at the time of review. Community posts and a host displaying “READY” do not independently prove a successful, reproducible run on the user's PS4 Slim.
+
+### EVROSTAR decision
+
+**Do not open this host on the user's PS4 and do not embed, mirror, or redistribute its files.** The absent font asset, automatic exploit execution, log transmission, lack of license/permission, and lack of independent repeatable test evidence are sufficient reasons to withhold deployment.
+
+This does not prove the author's exploit is false or malicious. It means EVROSTAR has not established the provenance, completeness, safety, permissions, or reliability needed to use it on the user's console.
+
+### Current status
+
+The user's PS4 Slim on 14.05 remains the confirmed test target. EVROSTAR's own page stays research-only and its launch control remains disabled. Continue source review and wait for an attributable release with a complete asset manifest, clear license/permission, privacy disclosure, and reproducible 14.05 test results.
+
+References:
+- Reddit claim (community report): https://www.reddit.com/r/ps4homebrew/comments/1ysfe7j/ps4_1405_jailbreak_released/
+- Linked host (not recommended to run): https://mansoor0x.github.io/exlpo/
+- Source repository (review only): https://github.com/mansoor0x/exlpo
+- GoldHEN developer warning reproduced by contemporaneous report: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
