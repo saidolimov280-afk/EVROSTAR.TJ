@@ -1,0 +1,52 @@
+# EVROSTAR HEN — PS4 compatibility plan
+
+Updated: 2026-12-25
+
+## Target hardware
+
+EVROSTAR HEN is intended to support all retail PS4 hardware families:
+- PS4 Fat
+- PS4 Slim
+- PS4 Pro
+
+The console model is not enough to determine jailbreak compatibility. The decisive input is the exact System Software version, and sometimes hardware revision-specific behavior. The same firmware exploit path may apply across several models, but this must be verified rather than assumed.
+
+## Current user test device
+
+- Model: PS4 Slim
+- System Software: 14.05
+- Browser: EVROSTAR page opened; safe JavaScript diagnostics ran successfully.
+- Kernel exploit: not tested
+- HEN payload: not loaded
+- Jailbreak status: not confirmed
+
+## Firmware coverage in the current selector
+
+The current selector lists firmware versions from 9.00 through 14.05. A listed version means only that the UI can record the version; it does not mean EVROSTAR supports or can jailbreak it.
+
+## Release matrix
+
+| Hardware | Firmware | EVROSTAR status |
+|---|---|---|
+| Fat / Slim / Pro | 9.00–14.05 | Research / compatibility not yet independently validated |
+| Slim | 14.05 | Browser diagnostics passed; exploit chain and HEN not tested |
+
+## Requirements before enabling a launch button
+
+For every supported firmware path:
+1. Identify the exact public source repository and immutable commit.
+2. Check the source license and redistribution permission.
+3. Verify that the userland entry point and kernel exploit are compatible with the exact firmware.
+4. Verify the HEN payload version separately.
+5. Review the loader and error/recovery behavior.
+6. Test on real hardware, recording model, firmware, repeatability, and sanitized logs.
+7. Enable the matching launch option only after the complete chain has been reproduced.
+
+## Safety
+
+- Do not update or downgrade a test console to chase compatibility.
+- Do not execute payloads from unknown hosts.
+- Do not treat browser diagnostics or a success message on a webpage as proof that HEN is active.
+- Never publish private-disclosure exploit material or code without redistribution permission.
+
+**Current release status: no firmware/model combination is marked as a verified EVROSTAR HEN release.**
