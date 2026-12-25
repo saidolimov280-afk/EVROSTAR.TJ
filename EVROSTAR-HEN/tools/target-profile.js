@@ -3,21 +3,21 @@
  * Validates user-entered console metadata only; it does not probe or exploit a console.
  */
 export const SUPPORTED_CONSOLES = Object.freeze(["PS4 Fat", "PS4 Slim", "PS4 Pro"]);
-export const RESEARCH_FIRMWARE_RANGE = Object.freeze(["9.00", "14.05"]);
 
-const firmwarePattern = /^(?:9\.(?:00|03|04|50|51|52|60|61|62)|10\.(?:00|01|50|70|71)|11\.00|12\.(?:00|02)|13\.(?:00|02|XX)|14\.(?:00|01|02|04|05))$/;
+function isResearchRangeFirmware(value) {
+  if (typeof value !== "string" || !/^\d{1,2}\.\d{2}$/.test(value)) return false;
+  const [major, minor] = value.split(".").map(Number);
+  const version = major + minor / 100;
+  return version >= 9 && version <= 14.05;
+}
 
 export function inspectTargetProfile({ consoleModel, firmware } = {}) {
   const errors = [];
-  if (!SUPPORTED_CONSOLES.includes(consoleModel)) {
-    errors.push("console-model-unknown");
-  }
-  if (typeof firmware !== "string" || !firmwarePattern.test(firmware)) {
-    errors.push("firmware-format-or-range-unknown");
-  }
+  if (!SUPPORTED_CONSOLES.includes(consoleModel)) errors.push("console-model-unknown");
+  if (!isResearchRangeFirmware(firmware)) errors.push("firmware-format-or-range-unknown");
 
   const knownModel = SUPPORTED_CONSOLES.includes(consoleModel);
-  const knownFirmware = typeof firmware === "string" && firmwarePattern.test(firmware);
+  const knownFirmware = isResearchRangeFirmware(firmware);
   const exactResearchTarget = consoleModel === "PS4 Slim" && firmware === "14.05";
 
   return Object.freeze({
