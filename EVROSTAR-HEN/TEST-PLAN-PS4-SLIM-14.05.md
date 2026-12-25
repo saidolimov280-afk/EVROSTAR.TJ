@@ -160,3 +160,31 @@ Interpretation:
 - No third-party exploit host was opened and no exploit or payload was executed during this test.
 
 Next step: incorporate these observations into static compatibility research only. Keep the launch control disabled until a complete, permission-cleared, independently reproducible 14.05 chain and loader are established.
+
+
+## Four additional browser API checks on the physical PS4 — 2026-12-25
+
+The user supplied a photograph of the EVROSTAR diagnostic page displayed in the PS4 browser. The photograph shows the PS4 on-screen browser controls and the diagnostic page at the EVROSTAR HEN route. The following results are visible:
+
+- Fetch API: **доступен** (available).
+- Web Crypto SHA-256: **доступен** (available).
+- URL API: **доступен** (available).
+- TextDecoder: **доступен** (available).
+- WebAssembly: **недоступен** (unavailable).
+- WebGL: **недоступен** (unavailable).
+- JavaScript: **работает** (working).
+- BigInt, FontFace API, document.fonts, Web Worker, DataView BigInt, and sendBeacon: **доступен** (available).
+- Browser screen resolution: **1920 × 1080**.
+- Browser viewport: **1540 × 754**.
+- Cookies: **включены** (enabled).
+- Network status: **да** (online).
+
+Interpretation:
+- The new Fetch and Web Crypto capabilities required by EVROSTAR's manifest check are available according to the PS4 browser display.
+- URL API and TextDecoder are also available.
+- WebAssembly and WebGL remain unavailable in this browser context; this is recorded as a browser observation only.
+- The screenshot confirms that the diagnostic page is displayed in the PS4 browser UI. It does not demonstrate exploit execution, kernel privilege, payload loading, or HEN activation.
+- The manifest confirmation is a configuration/integrity check only, not a signed release or proof that an exploit binary is safe.
+- No exploit or payload was executed during this test.
+
+Next safe step: use the browser capability results to continue static source/compatibility review. Keep the launch control disabled until a complete, permission-cleared, reproducible chain and loader are established.
