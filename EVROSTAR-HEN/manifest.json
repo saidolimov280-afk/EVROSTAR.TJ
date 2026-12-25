@@ -2,8 +2,10 @@
   "schema": "evrostar-hen-manifest/v1",
   "project": "EVROSTAR HEN",
   "target": {
-    "console": "PS4 Slim",
-    "firmware": "14.05"
+    "consoles": ["PS4 Fat", "PS4 Slim", "PS4 Pro"],
+    "firmware_min": "13.00",
+    "firmware_max": "14.05",
+    "compatibility_verified": false
   },
   "release_status": "research-only",
   "launch_allowed": false,
