@@ -46,11 +46,10 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <div id="status" class="result" aria-live="polite">Выберите версию, чтобы увидеть информацию.</div>
 <p class="small">Автоопределение зависит от того, передаёт ли браузер PS4 номер системного ПО. Если номер не виден, ручной выбор обязателен.</p>
 </div>
-<div class="box">
-<h2>2. Внешний запуск для PS4 14.05</h2>
-<p>Найден внешний сайт, который заявляет поддержку 14.05. EVROSTAR открывает его по твоему выбору, но сам exploit выполняется на стороннем сайте, а не внутри EVROSTAR.</p>
-<a class="launch" href="https://ps4.exliation.dev/?view=ps4" target="_blank" rel="noopener">ОТКРЫТЬ EXLIATION ДЛЯ PS4</a>
-<p class="small">Перед запуском проверь, что на странице указано 14.05. Успех должен подтвердиться на самой консоли; сообщение сайта само по себе не гарантия. При зависании не повторяй попытки бесконечно.</p>
+<div class="box warning">
+<h2>2. Безопасность запуска</h2>
+<p><strong>Внешний запуск временно отключён.</strong> EVROSTAR пока не располагает полностью проверенной и разрешённой к распространению цепочкой WebKit → Kernel → HEN Loader для PS4 14.05.</p>
+<p class="small">Не запускайте сторонние exploit-страницы и неизвестные payload-файлы через эту страницу. Сначала должны быть проверены исходники, зависимости, разрешения и безопасность обработки ошибок.</p>
 </div>
 <div class="box warning">
 <h2>3. Запуск HEN с PS4</h2>
@@ -160,21 +159,27 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
  if(m){detected.textContent='Возможная версия из User-Agent: '+m[1]+' (проверьте вручную).';}
  else{detected.textContent='Версия системы автоматически не обнаружена. Выберите её вручную.';}
  document.getElementById('check').addEventListener('click',function(){
-   const v=fw.value;
-   const model=document.getElementById('model').value;
+   const v=fw.value, model=document.getElementById('model').value;
    if(!model){status.textContent='Сначала выберите модель PS4.';return;}
    if(!v){status.textContent='Сначала выберите версию прошивки.';return;}
-   const route=document.getElementById('routeLink');
-   const routeText=document.getElementById('routeText');
-   if(v==='14.05'){
-     status.textContent=model+' · '+v+': режим исследования. Готовый EVROSTAR HEN пока не подтверждён.';
-     routeText.textContent='Для этой версии запуск пока отключён. Модель PS4 сама по себе не определяет совместимость: exploit должен соответствовать точной версии системного ПО.';
+   status.textContent='Проверка профиля…';
+   import('/EVROSTAR.TJ/EVROSTAR-HEN/tools/target-profile.js').then(function(mod){
+     const result=mod.inspectTargetProfile({consoleModel:model,firmware:v});
+     const route=document.getElementById('routeLink');
+     const routeText=document.getElementById('routeText');
      route.style.display='none';
-     return;
-   }
-   status.textContent=model+' · '+v+': данные выбраны.';
-   routeText.textContent='EVROSTAR пока не подтверждает рабочий exploit-chain для этой комбинации. Запуск стороннего кода отключён до проверки источников и теста на реальной консоли.';
-   route.style.display='none';
+     if(!result.valid){
+       status.textContent='Профиль не распознан. Проверьте модель и версию системы.';
+       routeText.textContent='Данные профиля неполные или имеют неподдерживаемый формат.';
+       return;
+     }
+     status.textContent=result.targetKey+' · '+(result.exactResearchTarget?'ЦЕЛЕВОЙ ПРОФИЛЬ · РЕЖИМ ИССЛЕДОВАНИЯ':'ПРОФИЛЬ ПРИНЯТ · ПРОВЕРКА СОВМЕСТИМОСТИ');
+     routeText.textContent=result.exactResearchTarget
+       ? 'PS4 Slim 14.05 распознана как целевой профиль. Запуск HEN остаётся заблокированным: полная цепочка не подтверждена.'
+       : 'Профиль распознан для дальнейшей проверки. Это не подтверждение jailbreak или HEN.';
+   }).catch(function(){
+     status.textContent='Не удалось загрузить модуль проверки. Запуск заблокирован.';
+   });
  });
 })();
 </script>
