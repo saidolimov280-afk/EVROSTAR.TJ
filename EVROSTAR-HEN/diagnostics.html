@@ -1,53 +1,21 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>EVROSTAR HEN — Диагностика браузера</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2d"><title>EVROSTAR HEN — Диагностика</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:#0b1220;color:#f4f7fb;font:16px/1.5 Arial,sans-serif}
-main{max-width:720px;margin:20px auto;padding:22px;border:1px solid #29415e;border-radius:18px;background:#142238}
-h1{margin-top:0}p{color:#b7c8dc}.item{padding:12px;margin:9px 0;background:#0d1929;border:1px solid #2b405b;border-radius:10px}
-.name{font-weight:bold}.value{display:block;color:#9ed9ff;overflow-wrap:anywhere;margin-top:4px}
-button{padding:13px 16px;border:0;border-radius:9px;background:#1677cc;color:white;font-weight:bold;font-size:16px}
-.note{padding:13px;background:#302719;border:1px solid #73572b;border-radius:10px;color:#f5dfb6}
-a{color:#83c4ff}
-</style>
-</head>
-<body>
-<main>
-<h1>EVROSTAR HEN — Санҷиши браузер</h1>
-<p>Ин саҳифа танҳо маълумоти браузерро мехонад. Ҳеҷ exploit, payload ё тағйирот ба PS4 иҷро намекунад.</p>
-<div id="results"></div>
-<button type="button" onclick="runCheck()">САНҶИШИ ДУБОРА</button>
-<p class="note">Муҳим: натиҷаи ин санҷиш танҳо қобилияти браузерро нишон медиҳад. Он маънои фаъол шудани jailbreak ё HEN-ро надорад.</p>
-<p><a href="./">Бозгашт ба EVROSTAR HEN</a></p>
-</main>
+*{box-sizing:border-box}body{margin:0;padding:22px;background:#0b1422;color:#eef5ff;font:16px/1.5 system-ui,Arial,sans-serif}main{max-width:720px;margin:auto}.panel{background:#14243a;border:1px solid #304761;border-radius:16px;padding:20px;margin:14px 0}h1{font-size:30px;margin:0}.muted,.small{color:#a9bbd1}.small{font-size:13px}label{display:block;margin:12px 0 6px}select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #526b87;background:#0d1b2d;color:#fff;font:inherit}button{background:#167dbe;border:0;font-weight:700;margin-top:12px;cursor:pointer}.result{white-space:pre-wrap;overflow-wrap:anywhere}.warn{color:#ffd18c}a{color:#8dccff}
+</style></head><body><main>
+<header class="panel"><h1>EVROSTAR HEN</h1><p class="muted">Собственный проект · PS4 Slim · Firmware 14.05</p><p class="small">Диагностический прототип. Это не jailbreak и не активатор HEN.</p></header>
+<section class="panel"><h2>Профиль консоли</h2><label for="model">Модель PS4</label><select id="model"><option>PS4 Slim</option><option>PS4 Fat</option><option>PS4 Pro</option></select><label for="firmware">Версия системного ПО</label><select id="firmware"><option>14.05</option><option>14.04</option><option>14.02</option><option>14.00</option><option>13.52</option><option>13.50</option><option>12.52</option><option>12.50</option><option>11.52</option><option>11.50</option><option>11.00</option><option>10.71</option><option>10.70</option><option>10.50</option><option>10.01</option><option>10.00</option><option>9.60</option><option>9.00</option></select><button id="check">ПРОВЕРИТЬ ПРОФИЛЬ</button><p id="profile" class="result" aria-live="polite">Выбрано: PS4 Slim / 14.05</p></section>
+<section class="panel"><h2>Безопасная диагностика браузера</h2><p class="small">Проверяются только стандартные возможности браузера. Эксплойты, kernel-команды, payload и сетевые запросы не выполняются.</p><button id="diagnose">ЗАПУСТИТЬ ДИАГНОСТИКУ</button><p id="diagnostics" class="result" aria-live="polite">Ожидание запуска.</p><button id="copy" disabled>КОПИРОВАТЬ ОТЧЁТ</button></section>
+<section class="panel"><h2>Статус разработки</h2><p class="warn"><strong>RESEARCH ONLY — HEN пока не готов.</strong></p><ul><li>Интерфейс и профиль: прототип.</li><li>WebKit-компонент для 14.05: не подтверждён.</li><li>Kernel-компонент для 14.05: не подтверждён.</li><li>HEN loader / payload: не подключён.</li></ul><p class="small">Никакой запуск не будет разрешён до проверки исходников, лицензий, контрольных сумм и воспроизводимого теста на реальной PS4 Slim 14.05.</p></section>
+<p class="small">EVROSTAR HEN · Независимый проект · Не связан с Sony</p></main>
 <script>
-function runCheck(){
- var out=document.getElementById('results');
- var ua=navigator.userAgent||'Маълум нест';
- var rows=[
-  ['User-Agent',ua],
-  ['Пайвастшавӣ',navigator.onLine?'Онлайн':'Офлайн'],
-  ['JavaScript','Фаъол'],
-  ['WebAssembly',typeof WebAssembly!=='undefined'?'Дастгирӣ мешавад':'Дастгирӣ намешавад'],
-  ['WebGL',(function(){try{var c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'));}catch(e){return false;}})()?'Дастгирӣ мешавад':'Дастгирӣ намешавад'],
-  ['Андозаи экран',screen.width+' × '+screen.height],
-  ['Андозаи равзана',window.innerWidth+' × '+window.innerHeight],
-  ['Забони браузер',navigator.language||'Маълум нест'],
-  ['Cookie',navigator.cookieEnabled?'Фаъол':'Ғайрифаъол']
- ];
- var html='';
- for(var i=0;i<rows.length;i++){
-  html+='<div class="item"><span class="name">'+rows[i][0]+'</span><span class="value"></span></div>';
- }
- out.innerHTML=html;
- var vals=out.getElementsByClassName('value');
- for(var j=0;j<rows.length;j++){vals[j].textContent=rows[j][1];}
-}
-runCheck();
-</script>
-</body>
-</html>
+(function(){
+ const $=id=>document.getElementById(id);let report='';
+ $('check').addEventListener('click',()=>{$('profile').textContent='Профиль выбран: '+$('model').value+' / '+$('firmware').value+'. Это не подтверждает совместимость или jailbreak.';});
+ $('diagnose').addEventListener('click',()=>{
+ const rows=[['Проект','EVROSTAR HEN diagnostic v1'],['Время',new Date().toISOString()],['Модель',$('model').value],['Firmware',$('firmware').value],['User-Agent',navigator.userAgent||'недоступен'],['JavaScript','работает'],['WebAssembly',typeof WebAssembly!=='undefined'?'доступен':'недоступен'],['Web Worker',typeof Worker==='function'?'доступен':'недоступен'],['Fetch',typeof fetch==='function'?'доступен':'недоступен'],['Web Crypto SHA-256',!!(crypto&&crypto.subtle)?'доступен':'недоступен'],['Canvas 2D',(()=>{try{return document.createElement('canvas').getContext('2d')?'доступен':'недоступен'}catch(e){return 'ошибка'}})()],['WebGL',(()=>{try{let c=document.createElement('canvas');return c.getContext('webgl')||c.getContext('experimental-webgl')?'доступен':'недоступен'}catch(e){return 'ошибка'}})()],['Размер экрана',(screen.width||'?')+' × '+(screen.height||'?')],['Онлайн',navigator.onLine?'да':'нет'],['HEN active','нет — запуск не реализован']];
+ report=rows.map(r=>r[0]+': '+r[1]).join('\n');$('diagnostics').textContent=report;$('copy').disabled=false;
+ });
+ $('copy').addEventListener('click',()=>{if(!report)return;const done=()=>$('copy').textContent='СКОПИРОВАНО';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(report).then(done).catch(fallback)}else fallback();function fallback(){const t=document.createElement('textarea');t.value=report;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('copy').textContent='ПОПЫТКА КОПИРОВАНИЯ ВЫПОЛНЕНА'}catch(e){$('copy').textContent='КОПИРОВАНИЕ НЕДОСТУПНО'}t.remove();}});
+})();
+</script></body></html>
