@@ -36,6 +36,8 @@ jobs:
         run: node --test EVROSTAR-HEN/tools/candidate-registry-verifier.test.mjs
       - name: Test console target profile validator
         run: node --test EVROSTAR-HEN/tools/target-profile.test.js
+      - name: Test EVROSTAR Core profile and fail-closed gate
+        run: node --test EVROSTAR-HEN/core/evrostar-core.test.js
       - name: Test kernel-stage fail-closed adapter
         run: node --test EVROSTAR-HEN/kernel/kernel-stage.test.js
       - name: Test loader-stage fail-closed adapter
