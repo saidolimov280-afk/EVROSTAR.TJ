@@ -116,3 +116,21 @@ Next safe step: continue with non-invasive browser checks and source/compatibili
 - User confirmed that copying the displayed diagnostic report from the updated PS4 browser page worked.
 - The browser report display and user-confirmed copy workflow are now recorded as successful UI checks.
 - These checks do not establish exploit execution, kernel privilege, payload loading, or HEN activation.
+
+
+## Console identification follow-up (2026-12-25)
+
+The user checked **Settings → System → System Information** (Russian UI equivalent) and reported these four rows:
+- Name (Название): **PS4-884**
+- System Software (Системное программное обеспечение): **14.05**
+- IP address
+- MAC address
+
+Interpretation:
+- **PS4-884 is the user-configured console name**, not the factory hardware model number.
+- Firmware 14.05 is reconfirmed.
+- The exact CUH model remains unknown; the user could not find a model field in that menu and reports no CUH label on the console.
+- Do not ask the user to share their IP address, MAC address, serial number, or account details.
+- The project can continue using the confirmed PS4 Slim / 14.05 test target; exact CUH identification is optional metadata, not a blocker for documentation and browser-level checks.
+
+No exploit, kernel payload, or HEN activation was attempted during this identification step.
