@@ -415,3 +415,25 @@ References checked:
 These reports justify continuing source monitoring, not activating the launch path. The user's own earlier tests of Exliation repeatedly failed at Kernel race, Kernel patches (`call.args` / `WORKER-ERR`), and WebKit memory allocation. The user also reported that rebooting and clearing browser data did not resolve the memory failure. Do not ask the user to repeat those attempts.
 
 Keep `manifest.json` at `research-only`, `launch_allowed: false`, and `artifacts: []`. Do not copy third-party exploit code, private disclosure code, or binaries into EVROSTAR without verified source provenance and permission. No HEN activation has been established on the target PS4 Slim 14.05.
+
+
+
+## New AGPL-licensed 14.05 candidate discovered — 2026-12-25
+
+A public repository was found and statically inspected:
+- https://github.com/X-F1REBALL-X/ps4-jb
+- Inspected revision: `e915ba6cf3de1d0d8a9713b8817471a61e7a8512`
+- Repository includes an AGPL-3.0 license and claims a PS4 9.00–14.05 WebKit/kernel host with GoldHEN v2.4b19.3 for 14.05.
+- Static inspection covered the README, license, 14.05 page, cache manifest, main JavaScript, worker, kernel-stage files, and HEN-loader stage.
+- The code is a real exploit chain, not a diagnostic page. It was not executed and has not been independently reproduced by EVROSTAR.
+- The inspected JavaScript sends diagnostic events to a same-origin `/t` endpoint; the 14.05 path does not use the quiet flag identified in one 14.04 path. The upstream UI also contains auto-start/soft-retry behavior.
+- The cache manifest lists additional 14.05 assets including a font, worker, and GoldHEN binary. Their individual provenance and license terms still need review. AGPL on the repository does not by itself establish the terms of every bundled third-party binary.
+- Upstream attributions must be retained; EVROSTAR must not claim authorship.
+
+Detailed review: [CANDIDATE-REVIEW-X-F1REBALL-14.05.md](./CANDIDATE-REVIEW-X-F1REBALL-14.05.md).
+
+### Updated assessment
+
+This is a promising, substantially more complete public candidate than the earlier incomplete WebKit-only page. It may provide a path to a full 14.05 chain, but it is not yet approved for EVROSTAR hosting because the bundled payload/assets, telemetry, retry behavior, and exact PS4 Slim reproducibility have not all been verified. No source or binary has been copied or executed.
+
+Keep the manifest empty, `release_status: research-only`, and `launch_allowed: false` until those checks pass. The user's previous memory-allocation and worker errors are a reason not to ask for repeated blind attempts.
