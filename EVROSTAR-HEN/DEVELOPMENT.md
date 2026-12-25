@@ -87,3 +87,13 @@
 - В диагностике убрана зависимость от скачивания TXT как основного способа передачи отчёта: добавлено текстовое поле полного отчёта и кнопка его выделения для ручного копирования.
 - Изменения синхронизированы в `EVROSTAR-HEN/index.html` и `ps4-hen.html`.
 - Это улучшение интерфейса диагностики; оно не является проверкой exploit, kernel-доступа или активации HEN.
+
+## User console identification update — 2026-12-25
+
+The user confirmed the PS4 system-information screen shows:
+- Console name: `PS4-884` (this is a configurable device name, not the factory CUH model).
+- System software: `14.05`.
+
+The exact CUH hardware model was not available in that menu and has not been identified. This does not block continued documentation or browser-level testing for the already confirmed PS4 Slim / 14.05 target. Do not request or publish the user's IP address, MAC address, serial number, or account information.
+
+The test plan records this distinction in `TEST-PLAN-PS4-SLIM-14.05.md`.
