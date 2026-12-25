@@ -93,3 +93,22 @@ Sources:
 ## Cross-model compatibility policy
 
 Fat, Slim, and Pro are all project targets. Do not claim all-model support based only on one Slim test. For each firmware path, test at least one physical console where possible and record the exact CUH hardware revision, firmware, browser result, kernel result, payload result, and repeatability. A firmware entry in the selector is informational only and is not a supported-release claim.
+
+
+## Update: claims of a public 14.05 release (2026-12-25)
+
+A new web search surfaced social-media/community claims dated 2026-12-24 that a public 14.05 WebKit jailbreak host is available. The surfaced Reddit post does not provide a verifiable source URL in its extracted text, and a YouTube description points only to an unspecified host/Discord. These claims are not sufficient to establish source provenance, safety, licensing, firmware coverage, or a complete HEN chain.
+
+This conflicts with:
+- GoldHEN v2.4b19.2 release warning that no public jailbreak is available at the time of that release.
+- The 1405KEX README, which documents a private disclosure/root-only package and explicitly excludes HEN/GoldHEN loading.
+- The ConsoleMods chart, which currently does not list a confirmed public 14.05 chain.
+
+**Decision:** do not link the EVROSTAR launch button to an unverified host and do not download or execute binaries from the social-media claims. Reassess only when an attributable public source repository, immutable commit, license/redistribution terms, complete userland + kernel chain, and reproducible GoldHEN load are available.
+
+References reviewed:
+- Community claim (Reddit, 2026-12-24): https://www.reddit.com/r/ps4homebrew/comments/1ysfe7j/ps4_1405_jailbreak_released/
+- Unverified video claim (YouTube, 2026-12-23): https://www.youtube.com/watch?v=dd04YARh6S0
+- GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
+- 1405KEX private disclosure README: https://github.com/iHaiDeeZ/1405KEX
+- ConsoleMods exploit chart: https://consolemods.org/wiki/PS4:Exploit_Chart
