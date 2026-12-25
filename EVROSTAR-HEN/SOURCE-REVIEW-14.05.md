@@ -53,3 +53,25 @@
 ## Текущий статус
 
 **EVROSTAR HEN 14.05 находится на стадии исследования.** Для PS4 Slim 14.05 ещё не подтверждён полный, разрешённый к интеграции и воспроизводимый путь от браузера до загрузки HEN.
+
+
+## Обновление после повторной проверки PS4 Dev Wiki (2026-12-25)
+
+Повторная проверка разделов WebKit и Kernel уточнила картину:
+
+- Для **CSSSegmentedFontFace::fontRanges()** вики указывает сокращённую реализацию zecoxao для PS4 14.05 и помечает её как работающую на 14.05.
+- Для **FontCascadeFonts** вики указывает реализацию ShiroKlein, также помеченную как работающую на PS4 14.05. Ссылка на реализацию ведёт в пакет iHaiDeeZ/1405KEX.
+- Для **PF_ROUTE** вики отдельно указывает реализацию ShiroKlein и подтверждение работы на PS4 14.05. Ссылка также ведёт в iHaiDeeZ/1405KEX.
+- README iHaiDeeZ/1405KEX обозначает весь пакет как private responsible-disclosure material и запрещает публикацию/распространение до согласования. Поэтому наличие ссылки в вики не означает разрешение на включение кода в EVROSTAR.
+- MSG_PEEK остаётся путём для 14.04 и отмечен как исправленный на 14.05.
+
+### Точные ссылки для дальнейшего аудита
+
+- PS4 Dev Wiki, WebKit и Kernel: https://www.psdevwiki.com/ps4/Vulnerabilities
+- CSSSegmentedFontFace shortened reimplementation: https://github.com/zecoxao/zecoxao.github.io
+- iHaiDeeZ disclosure README: https://github.com/iHaiDeeZ/1405KEX/blob/main/README.md
+- PF_ROUTE implementation file (для изучения статуса/происхождения, не для копирования): https://github.com/iHaiDeeZ/1405KEX/blob/main/poc/fuzz/routeoob1405.js
+
+### Решение
+
+Технические сведения о WebKit и kernel-компонентах для 14.05 теперь лучше подтверждены внешней исследовательской документацией. Но это **не меняет решение по интеграции**: частный disclosure-пакет не копировать и не распространять, а у публичной сокращённой WebKit-реализации отдельно проверить лицензию, зависимости и происхождение. EVROSTAR пока не запускает эти файлы и не заявляет, что HEN активирован.
