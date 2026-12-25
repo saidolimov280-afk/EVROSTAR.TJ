@@ -1,0 +1,17 @@
+{
+  "schema": "evrostar-hen-manifest/v1",
+  "project": "EVROSTAR HEN",
+  "target": {
+    "console": "PS4 Slim",
+    "firmware": "14.05"
+  },
+  "release_status": "research-only",
+  "launch_allowed": false,
+  "artifacts": [],
+  "policy": {
+    "require_sha256": true,
+    "unknown_artifacts": "reject",
+    "missing_artifacts": "reject",
+    "network_exfiltration": false
+  }
+}
