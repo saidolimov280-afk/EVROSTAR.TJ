@@ -54,7 +54,7 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 <h2>3. Запуск по выбранной версии</h2>
 <p id="routeText">Выберите версию PS4 и нажмите «Проверить».</p>
 <a id="routeLink" class="launch" href="https://consolemods.org/wiki/PS4:Standard_Jailbreak" target="_blank" rel="noopener" style="display:none">ОТКРЫТЬ HEN ДЛЯ МОЕЙ ВЕРСИИ</a>
-<p class="small">Для 14.05 кнопка запуска отключена: публичный jailbreak не подтверждён. Не обновляйте PS4 и не загружайте случайные payload-файлы.</p>
+<p class="small">Для 14.05 кнопка запуска отключена: публичный jailbreak не подтверждён. Не обновляйте PS4. Используйте сторонний host только на своей консоли; при зависании прекратите попытки. Не загружайте случайные payload-файлы.</p>
 </div>
 <div class="box links">
 <h2>Полезные ссылки</h2>
@@ -76,9 +76,12 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
    const route=document.getElementById('routeLink');
    const routeText=document.getElementById('routeText');
    if(v==='14.05'){
-     status.textContent='14.05: публичный эксплойт для запуска HEN не подтверждён.';
-     route.style.display='none';
-     routeText.textContent='Запуск HEN для 14.05 сейчас недоступен через этот проект. Не пытайтесь запускать payload от 14.04 или другой прошивки.';
+     status.textContent='14.05: найден сторонний экспериментальный host. Запуск не гарантирован.';
+     route.href='https://mansoor0x.github.io/exlpo/';
+     route.textContent='ОТКРЫТЬ HOST ДЛЯ PS4 14.05';
+     routeText.textContent='Для 14.05 откроется сторонний экспериментальный host разработчика mansoor0x. На нём следуйте его инструкциям ROOT → GOLDHEN. Это не собственный эксплойт EVROSTAR; стабильность и безопасность не подтверждены.';
+     route.style.display='block';
+     route.target='_blank';
      return;
    }
    status.textContent=v+' выбрана. Нажмите кнопку ниже на PS4, чтобы открыть руководство или внешний host.';
