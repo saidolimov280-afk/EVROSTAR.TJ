@@ -258,3 +258,24 @@ References:
 
 The research now identifies a possible 14.05 userland candidate, a kernel vulnerability lead, and a GoldHEN payload build. It does **not** provide EVROSTAR with a permission-cleared, public, complete, reproducible chain. The kernel implementation is explicitly private-disclosure material, and the GoldHEN author says there is no public exploit. Do not enable launch or tell the user to run the private disclosure host. Continue with independent, original development only where it does not reuse restricted code, and require lawful source access and repeatable real-console validation before release.
 
+## Exliation 14.05 candidate review — 2026-12-25
+
+A live review of https://ps4.exliation.dev/ found a newly advertised browser-based 14.05 chain. The page describes an "exile" entry followed by a kernel stage, then loads ExliHEN v2.4b19.3 by default or official GoldHEN v2.4b19.3 as a stock-payload test. It also exposes diagnostic modes for high maps and prefill. The page states that 14.05 attempts may retry automatically and that the exploit is unstable.
+
+Important verification limits:
+- The page is a live, dynamically updated host. At the time of this review its visible run counter read 0/0 and its recent-runs table was empty; an earlier indexed snapshot showed historical aggregate counters. These changing counters are not independent evidence of reproducible success.
+- The host does not expose a linked source repository or a clear license/redistribution grant in the inspected page. It credits code to SiSTRo and modifications to exliation, but this does not establish permission to copy or rehost the exploit.
+- The browser page is designed to execute an exploit and send payloads to the console. It has not been executed or independently audited by EVROSTAR.
+- The PS4 Developer Wiki independently lists a WebKit FontCascadeFonts UAF implementation marked working on 14.05, but that does not verify this particular host's full kernel chain or loader.
+- A separate private 14.05 disclosure package remains explicitly restricted and is not a permissible source for EVROSTAR integration.
+
+References:
+- Exliation live PS4 page and instructions: https://ps4.exliation.dev/
+- PS4 Developer Wiki: https://www.psdevwiki.com/ps4/Vulnerabilities
+- GoldHEN v2.4b19.2 warning / payload scope: https://www.biteyourconsole.net/2026/12/22/pubblicato-un-rapido-aggiornamento-per-goldhen-v2-4b19-2-supporto-per-la-versione-14-05-della-ps4-gia-pronto/
+- Private disclosure scope: https://github.com/iHaiDeeZ/1405KEX/blob/main/README.md
+
+### Decision
+
+Exliation is a concrete new research lead, not yet an approved EVROSTAR dependency. Do not copy its code, rehost its payloads, or claim its run counters prove success. Because its page executes privileged exploit code and the complete source, license, and payload provenance are not independently available in this review, EVROSTAR will not automatically launch it on the user's console. The EVROSTAR manifest remains empty and `launch_allowed: false` pending source/permission review and reproducible console-side evidence.
+
