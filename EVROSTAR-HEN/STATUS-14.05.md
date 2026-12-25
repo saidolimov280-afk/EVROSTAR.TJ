@@ -130,3 +130,16 @@ Both EVROSTAR pages now report four additional read-only browser capabilities: F
 A user-supplied photograph shows the diagnostic page displayed in the PS4 browser UI. It reports Fetch API, Web Crypto SHA-256, URL API, and TextDecoder as available. It also shows JavaScript working, BigInt/FontFace/document.fonts/Web Worker/DataView BigInt/sendBeacon available, WebAssembly unavailable, WebGL unavailable, screen 1920 × 1080, viewport 1540 × 754, cookies enabled, and online status.
 
 This verifies browser capability reporting on the target console, including the APIs needed by the current manifest check. It does not verify exploit execution, kernel access, payload loading, or HEN activation. The manifest remains an integrity/configuration safeguard only. EVROSTAR remains research-only; launch stays disabled.
+
+
+## Automated repository release gate added — 2026-12-25
+
+Added `.github/workflows/evrostar-release-gate.yml` to run the metadata-only verifier on relevant pushes, pull requests, and manual dispatch. The workflow requests read-only repository permissions and does not execute or download exploit/payload files.
+
+The verifier and current repository contents were statically cross-checked:
+- Manifest SHA-256 matches the pinned browser digest.
+- Main and standalone pages are byte-for-byte identical.
+- Both pages include the pinned digest and fail-closed launch check.
+- Manifest remains `research-only`, `launch_allowed: false`, with an empty artifact list.
+
+The GitHub Actions workflow has been added but its hosted run result has not yet been observed. This is repository configuration validation only, not a console exploit or HEN test.
