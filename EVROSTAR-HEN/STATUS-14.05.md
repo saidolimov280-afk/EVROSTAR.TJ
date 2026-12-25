@@ -33,8 +33,9 @@ These are browser/UI observations only. They do not prove WebKit exploitation, k
 - The same wiki lists a PF_ROUTE kernel information-leak path marked as working on 14.05.
 - The linked iHaiDeeZ/1405KEX material is explicitly private responsible-disclosure material. It must not be copied, mirrored, embedded, or redistributed without authorization.
 - MSG_PEEK is listed as patched on 14.05; a 14.04 implementation is not a 14.05 solution.
-- The official GoldHEN public GitHub Releases API currently returns v2.4b18 as its newest release entry, with its published firmware list ending at 11.00.
-- A secondary report describes a v2.4b19.2 14.05 hotfix but repeats the warning that there is no public jailbreak at that time. Conflicting community guides are not enough to establish a safe, attributable release.
+- The official GoldHEN Releases page currently lists v2.4b18 as its latest formal release, with published firmware support through 11.00.
+- GoldHEN maintainer SiSTR0 publicly mentioned a v2.4b19 build in an official GitHub issue on 2026-12-20, but that discussion concerned a PS4 13.04 plugin-manager issue and does not confirm 14.05 support.
+- A secondary report describes a v2.4b19.2 14.05 hotfix but repeats the warning that there was no public jailbreak at that time. This is a payload-side claim, not proof of a complete public 14.05 exploit chain.
 
 ## Release decision
 
