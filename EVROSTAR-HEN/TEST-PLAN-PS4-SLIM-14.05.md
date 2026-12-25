@@ -80,12 +80,14 @@ The user confirmed directly:
 - Attempting to save the diagnostic TXT was rejected by the PS4 with “Эти данные не поддерживается системой PS4”.
 - WebGL diagnostic result: “Недоступен”.
 - WebAssembly (WASM) diagnostic result: “Недоступен”.
+- JavaScript diagnostic result: “Работает”.
 
 Interpretation:
 - Browser diagnostics and clipboard copy are working at the UI level.
 - The TXT download/save path is not usable through this PS4 flow; this does not indicate an exploit failure.
+- JavaScript execution is available in the browser according to the diagnostic.
 - The reported WebGL and WebAssembly unavailable results are diagnostic observations from the user's browser, not proof that the PS4 hardware or firmware cannot support those features in every context.
-- No diagnostic values have been independently received or inspected, so individual browser capabilities must not be marked as passed.
+- No diagnostic values have been independently received or inspected, so individual browser capabilities must not be marked as passed beyond the user's reported observations.
 - Kernel privilege and GoldHEN payload loading remain **not tested**.
 
 Next safe step: continue with non-invasive browser checks and source/compatibility review. Do not attempt kernel exploitation or payload loading until the public source audit, license review, and full-chain compatibility checks pass.
