@@ -1,0 +1,70 @@
+# EVROSTAR HEN — PS4 Slim 14.05 test plan
+
+Date: 2026-12-25
+Target: PS4 Slim, System Software 14.05
+Purpose: safe validation and evidence collection only. This is not a jailbreak installer.
+
+## 1. Confirm the console
+
+On the PS4, open **Settings → System → System Information** and record:
+- Model: PS4 Slim (exact CUH model from the console label, if available)
+- System Software: 14.05
+- Internet Browser opens normally: yes/no
+- Console has any unusual crashes or storage warnings: yes/no
+
+Do not post the console serial number or account details publicly.
+
+## 2. Preserve the test environment
+
+- Do not update system software.
+- Do not initialize the console or reinstall system software.
+- Do not install unofficial PKG/FPKG files for this test.
+- Do not run payloads from unknown hosts.
+- If the browser or console freezes, stop testing and restart normally; do not repeat a failing exploit attempt over and over.
+
+## 3. Current exploit status
+
+The PS4 Dev Wiki lists:
+- A WebKit FontCascadeFonts use-after-free implementation reported working on 14.05.
+- A PF_ROUTE routing-socket kernel information-leak implementation reported working on 14.05.
+
+ConsoleMods describes the 14.05 browser implementation as unstable. GoldHEN's 14.05 release note also carried an explicit warning that there was no public jailbreak at release time. Other current guides disagree. Therefore, EVROSTAR treats 14.05 as **experimental / not independently validated**, not as a confirmed stable jailbreak.
+
+A WebKit userland exploit plus a kernel exploit is not automatically a complete, compatible chain. GoldHEN payload compatibility is a separate requirement.
+
+## 4. Test log template
+
+Copy and fill this only after a controlled test:
+
+| Field | Result |
+|---|---|
+| Console model | PS4 Slim |
+| System software | 14.05 |
+| Date/time | |
+| Browser opened | |
+| Test page URL / source commit | |
+| Browser result | |
+| Console freeze / crash | |
+| Kernel privilege confirmed | Not tested |
+| GoldHEN payload loaded | Not tested |
+| Evidence (sanitized log only) | |
+
+Never claim “HEN active” based only on a web page message. Require console-side confirmation.
+
+## 5. EVROSTAR release gates
+
+- [ ] Verify the exact public source repositories and immutable commit IDs.
+- [ ] Confirm licenses and redistribution permission for every dependency.
+- [ ] Confirm WebKit and PF_ROUTE components are compatible on the exact 14.05 build.
+- [ ] Confirm the full chain is repeatable on a PS4 Slim 14.05.
+- [ ] Verify official GoldHEN payload compatibility and its integrity hash.
+- [ ] Test recovery behavior and document known crash rates.
+- [ ] Only then enable the launch control in EVROSTAR.
+
+## Sources reviewed
+
+- PS4 Dev Wiki Vulnerabilities: https://www.psdevwiki.com/ps4/Vulnerabilities
+- ConsoleMods Getting Started: https://consolemods.org/wiki/PS4:Getting_Started
+- GoldHEN releases: https://github.com/GoldHEN/GoldHEN/releases
+
+**Status: test preparation only. No EVROSTAR HEN binary or confirmed installer is provided by this document.**
