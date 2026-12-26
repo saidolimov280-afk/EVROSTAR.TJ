@@ -280,7 +280,7 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 (function(){
  var output=document.getElementById('integrityStatus');
  if(!output)return;
- var expected='6dfe9fe26f5783c2f69fc30bd78ccb1628c650ee28d02eef6d8a83a9835cc2c5';
+ var expected='7deb51e1ccc86fb6c53771f99ac6e191d9a14763ec90e55a857ffbe347960977';
  function fail(message){output.textContent='ОТКЛОНЕНО: '+message;output.style.color='#ffb6a8';}
  function hex(buffer){return Array.prototype.map.call(new Uint8Array(buffer),function(b){return b.toString(16).padStart(2,'0');}).join('');}
  if(!window.crypto||!crypto.subtle||!window.fetch){fail('браузер не поддерживает безопасную проверку SHA-256 или Fetch.');return;}
