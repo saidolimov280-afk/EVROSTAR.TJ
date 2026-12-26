@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 
 const manifestPath = "EVROSTAR-HEN/manifest.json";
 const pagePaths = ["EVROSTAR-HEN/index.html", "ps4-hen.html"];
-const expectedDigest = "6dfe9fe26f5783c2f69fc30bd78ccb1628c650ee28d02eef6d8a83a9835cc2c5";
+const expectedDigest = "7deb51e1ccc86fb6c53771f99ac6e191d9a14763ec90e55a857ffbe347960977";
 
 function stop(message) {
   console.error("FAIL:", message);
