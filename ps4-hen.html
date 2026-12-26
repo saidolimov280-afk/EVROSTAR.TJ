@@ -313,5 +313,43 @@ footer{text-align:center;color:#8095af;font-size:12px;margin-top:20px}
 })();
 </script>
 
+<div class="box" id="chainRuntime">
+<h2>11. EVROSTAR Chain Contract — runtime check</h2>
+<p>Ин панел Core ва шартномаи занҷири мустақилро мехонад. Он танҳо метамаълумотро месанҷад; WebKit exploit, Kernel code ё Loader иҷро намешавад.</p>
+<div id="chainRuntimeStatus" class="result" aria-live="polite">Модули санҷиш бор шуда истодааст…</div>
+<ul id="chainRuntimeStages"></ul>
+<p class="small" id="chainRuntimeSafety">Ҳолати бехатарӣ: launchAllowed=false · henActive=false.</p>
+</div>
+<script type="module">
+import { validateProfile, evaluateReleaseGate } from './core/evrostar-core.js';
+import { buildChainReport } from './core/chain-contract.js';
+(function(){
+ const output=document.getElementById('chainRuntimeStatus');
+ const list=document.getElementById('chainRuntimeStages');
+ const safety=document.getElementById('chainRuntimeSafety');
+ if(!output||!list||!safety)return;
+ try{
+  const model=document.getElementById('model');
+  const firmware=document.getElementById('fw');
+  const profile=validateProfile({
+   consoleModel:model&&model.value||'PS4 Slim',
+   firmware:firmware&&firmware.value||'14.05'
+  });
+  const report=buildChainReport(profile,{});
+  const gate=evaluateReleaseGate({profile,stages:{}});
+  report.stages.forEach(function(stage){
+   const item=document.createElement('li');
+   item.textContent=stage.title+': '+stage.status+' · далелҳои тасдиқшуда нестанд';
+   list.appendChild(item);
+  });
+  output.textContent='Core '+gate.coreVersion+' ва Chain Contract '+report.version+' бор шуданд · профил: '+(profile.valid?'шинохта шуд':'рад шуд')+' · марҳилаҳои тасдиқшуда: '+report.stagesApproved+'/3.';
+  safety.textContent='Ҳолати ҳатмии бехатарӣ: launchAllowed='+gate.launchAllowed+' · henActive='+gate.henActive+' · compatibilityVerified='+gate.compatibilityVerified+'.';
+ }catch(error){
+  output.textContent='ХАТОИ МОДУЛ: '+(error&&error.message?error.message:'бор нашуд');
+  safety.textContent='Fail-closed: оғоз иҷозат дода намешавад.';
+ }
+})();
+</script>
+
 </body>
 </html>
